@@ -67,20 +67,12 @@ export function productSchema(product: Product, origin: URL): Thing {
     '@id': `${url}#product`,
     name: data.name,
     description: data.description,
-    sku: data.sku,
     category: data.kind,
-    brand: { '@type': 'Brand', name: site.name },
+    url,
     image: [data.image, ...data.gallery].map((img) => imageUrl(img.src, { width: 1200 })),
-    color: data.colors.map((c) => c.name).join(', '),
-    offers: {
-      '@type': 'Offer',
-      url,
-      priceCurrency: site.currency,
-      price: data.price.toFixed(2),
-      availability: data.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-      itemCondition: 'https://schema.org/NewCondition',
-      seller: { '@id': abs('/#organization', origin) },
-    },
+    // Prices are quoted on request, so no Offer is emitted (an Offer without a price is invalid).
+    ...(data.brand && { brand: { '@type': 'Brand', name: data.brand } }),
+    ...(data.colors.length > 0 && { color: data.colors.map((c) => c.name).join(', ') }),
   };
 }
 

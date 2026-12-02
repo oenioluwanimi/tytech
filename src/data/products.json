@@ -1,440 +1,752 @@
 [
   {
-    "id": "aero-14",
-    "name": "Aero 14",
+    "id": "iphone-18-pro-max",
+    "name": "iPhone 18 Pro Max",
+    "brand": "Apple",
+    "kind": "Smartphone",
+    "category": "phones",
+    "tagline": "The biggest pro iPhone yet.",
+    "summary": "Apple's largest pro iPhone, powered by the A20 Pro chip with a pro camera system.",
+    "description": "iPhone 18 Pro Max is the top of Apple's 2026 lineup. It pairs the A20 Pro chip with Apple's most capable camera system and the largest pro display, built for creators, gamers and anyone who lives on their phone.",
+    "badge": "New",
+    "featured": true,
+    "image": { "src": "1678685888221-cda773a3dcdb", "alt": "A graphite iPhone Pro held in hand, showing its triple-camera system" },
+    "highlights": [
+      { "title": "A20 Pro inside", "body": "Apple's newest pro chip for demanding games, video editing and Apple Intelligence." },
+      { "title": "Pro camera system", "body": "A multi-lens setup for everything from wide landscapes to detailed portraits and pro video." },
+      { "title": "The biggest pro screen", "body": "More room for films, documents and multitasking in the Pro family." }
+    ],
+    "specs": [
+      { "label": "Chip", "value": "A20 Pro" },
+      { "label": "Announced", "value": "September 2026" },
+      { "label": "Family", "value": "iPhone 18 Pro" }
+    ]
+  },
+  {
+    "id": "iphone-18-pro",
+    "name": "iPhone 18 Pro",
+    "brand": "Apple",
+    "kind": "Smartphone",
+    "category": "phones",
+    "tagline": "Pro, perfectly sized.",
+    "summary": "The A20 Pro chip and Apple's pro cameras in a 6.3-inch design that fits the hand.",
+    "description": "iPhone 18 Pro brings everything that makes a pro iPhone, including the A20 Pro chip and the pro camera system, into a 6.3-inch design that's comfortable to use with one hand.",
+    "badge": "New",
+    "featured": true,
+    "image": { "src": "1632661674596-df8be070a5c5", "alt": "A blue iPhone Pro held in hand at a desk" },
+    "stats": [
+      { "value": "6.3", "unit": "″", "label": "Pro display" },
+      { "value": "A20", "unit": "Pro", "label": "Apple silicon" }
+    ],
+    "highlights": [
+      { "title": "Pro performance", "body": "A20 Pro handles 4K editing, console-class games and on-device intelligence with ease." },
+      { "title": "One-hand pro", "body": "Every pro feature in a 6.3-inch size that slips into any pocket." }
+    ],
+    "specs": [
+      { "label": "Display", "value": "6.3-inch" },
+      { "label": "Chip", "value": "A20 Pro" },
+      { "label": "Announced", "value": "September 2026" }
+    ]
+  },
+  {
+    "id": "iphone-duo",
+    "name": "iPhone Duo",
+    "brand": "Apple",
+    "kind": "Foldable smartphone",
+    "category": "phones",
+    "tagline": "Apple's first foldable iPhone.",
+    "summary": "A 7.6-inch display that folds to a 5.4-inch phone, powered by A20 Pro.",
+    "description": "iPhone Duo is Apple's first foldable iPhone. Open it for a 7.6-inch display made for reading, multitasking and video, or close it for a 5.4-inch phone. Apple calls it the thinnest iPhone ever made when fully open, and Touch ID is built into the side button.",
+    "badge": "New",
+    "featured": true,
+    "image": { "src": "1605236453806-6ff36851218e", "alt": "An iPhone with its display lit, resting on a dark surface" },
+    "stats": [
+      { "value": "7.6", "unit": "″", "label": "Unfolded display" },
+      { "value": "5.4", "unit": "″", "label": "Outer display" },
+      { "value": "A20", "unit": "Pro", "label": "Apple silicon" }
+    ],
+    "highlights": [
+      { "title": "Unfold a bigger canvas", "body": "A 7.6-inch Retina display for reading, split-screen apps and films on the go." },
+      { "title": "Thinnest iPhone, opened", "body": "Apple says iPhone Duo is the thinnest iPhone it has ever made when fully open." },
+      { "title": "Touch ID returns", "body": "Unlock with the side button, or with your Apple Watch." }
+    ],
+    "specs": [
+      { "label": "Inner display", "value": "7.6-inch Retina" },
+      { "label": "Outer display", "value": "5.4-inch" },
+      { "label": "Chip", "value": "A20 Pro" },
+      { "label": "Unlock", "value": "Touch ID in side button" },
+      { "label": "Announced", "value": "September 2026" }
+    ]
+  },
+  {
+    "id": "iphone-air",
+    "name": "iPhone Air",
+    "brand": "Apple",
+    "kind": "Smartphone",
+    "category": "phones",
+    "tagline": "Impossibly thin.",
+    "summary": "Apple's ultra-thin iPhone with a 6.5-inch display and the A19 Pro chip.",
+    "description": "iPhone Air is Apple's thinnest standard iPhone design: a 6.5-inch display and the A19 Pro chip in a body so slim it changes how a phone feels in your hand.",
+    "image": { "src": "1580910051074-3eb694886505", "alt": "An iPhone lying face up on a clean white surface" },
+    "highlights": [
+      { "title": "Feather-light feel", "body": "An ultra-thin design that's easy to carry all day." },
+      { "title": "Pro-class chip", "body": "A19 Pro keeps everything fast, from photos to games." }
+    ],
+    "specs": [
+      { "label": "Display", "value": "6.5-inch" },
+      { "label": "Chip", "value": "A19 Pro" }
+    ]
+  },
+  {
+    "id": "iphone-17",
+    "name": "iPhone 17",
+    "brand": "Apple",
+    "kind": "Smartphone",
+    "category": "phones",
+    "tagline": "Everything you love, smoother.",
+    "summary": "A 6.3-inch ProMotion display and the A19 chip in Apple's everyday iPhone.",
+    "description": "iPhone 17 is the iPhone for most people. It has a 6.3-inch display with ProMotion for silky scrolling, the A19 chip, and a dual-camera system that makes great photos effortless.",
+    "image": { "src": "1591337676887-a217a6970a8a", "alt": "A white iPhone lying face down on a yellow and white background" },
+    "highlights": [
+      { "title": "ProMotion for everyone", "body": "Smooth, adaptive refresh on a 6.3-inch display." },
+      { "title": "A19 chip", "body": "Fast, efficient and ready for Apple Intelligence." }
+    ],
+    "specs": [
+      { "label": "Display", "value": "6.3-inch, ProMotion" },
+      { "label": "Chip", "value": "A19" }
+    ]
+  },
+  {
+    "id": "iphone-17e",
+    "name": "iPhone 17e",
+    "brand": "Apple",
+    "kind": "Smartphone",
+    "category": "phones",
+    "tagline": "iPhone, essentially.",
+    "summary": "A 6.1-inch display, the A19 chip and a 48MP camera at Apple's most accessible point.",
+    "description": "iPhone 17e brings the essentials of iPhone to more people: a 6.1-inch display, the A19 chip and a 48MP main camera, introduced in March 2026.",
+    "image": { "src": "1567581935884-3349723552ca", "alt": "An iPhone with a red wallpaper resting on a red surface" },
+    "stats": [
+      { "value": "6.1", "unit": "″", "label": "Display" },
+      { "value": "48", "unit": "MP", "label": "Main camera" }
+    ],
+    "highlights": [
+      { "title": "48MP main camera", "body": "Detailed photos with the simplicity of iPhone." },
+      { "title": "A19 chip", "body": "The same generation of chip as iPhone 17." }
+    ],
+    "specs": [
+      { "label": "Display", "value": "6.1-inch" },
+      { "label": "Chip", "value": "A19" },
+      { "label": "Main camera", "value": "48MP" }
+    ]
+  },
+  {
+    "id": "galaxy-s26-ultra",
+    "name": "Galaxy S26 Ultra",
+    "brand": "Samsung",
+    "kind": "Smartphone",
+    "category": "phones",
+    "tagline": "Ultra, now thinner.",
+    "summary": "Samsung's flagship and its thinnest Ultra yet at 7.9 mm, with a 4,855 mAh battery.",
+    "description": "Galaxy S26 Ultra is Samsung's most advanced smartphone, and the thinnest Ultra it has made at 7.9 mm. It pairs Galaxy AI with Samsung's best camera system and a 4,855 mAh battery for long days.",
+    "badge": "Popular",
+    "featured": true,
+    "image": { "src": "1610792516307-ea5acd9c3b00", "alt": "A black Samsung Galaxy Ultra smartphone resting on its box" },
+    "stats": [
+      { "value": "7.9", "unit": "mm", "label": "Thinnest Ultra yet" },
+      { "value": "4855", "unit": "mAh", "label": "Rated battery" }
+    ],
+    "highlights": [
+      { "title": "Thinnest Ultra yet", "body": "All the Ultra capability in a 7.9 mm profile." },
+      { "title": "Galaxy AI", "body": "Smart editing, live translation and search built into the phone." },
+      { "title": "Pairs with Buds4 Pro", "body": "Samsung's Seamless Codec streams 24-bit/96 kHz audio to Galaxy Buds4 Pro." }
+    ],
+    "specs": [
+      { "label": "Thickness", "value": "7.9 mm" },
+      { "label": "Battery", "value": "4,855 mAh (rated)" },
+      { "label": "Series", "value": "Galaxy S26" }
+    ]
+  },
+  {
+    "id": "galaxy-s26-plus",
+    "name": "Galaxy S26+",
+    "brand": "Samsung",
+    "kind": "Smartphone",
+    "category": "phones",
+    "tagline": "Big screen. Bigger battery.",
+    "summary": "The larger Galaxy S26, with a 4,755 mAh battery and Galaxy AI built in.",
+    "description": "Galaxy S26+ gives you a larger display and a 4,755 mAh battery, with the same Galaxy AI features and flagship design as the rest of the S26 series.",
+    "image": { "src": "1610945265064-0e34e5519bbf", "alt": "A violet Samsung Galaxy smartphone lying on a dark surface" },
+    "stats": [{ "value": "4755", "unit": "mAh", "label": "Rated battery" }],
+    "highlights": [
+      { "title": "All-day and then some", "body": "A 4,755 mAh battery for heavy days." },
+      { "title": "Galaxy AI", "body": "Smart tools for photos, messages and search." }
+    ],
+    "specs": [
+      { "label": "Battery", "value": "4,755 mAh (rated)" },
+      { "label": "Series", "value": "Galaxy S26" }
+    ]
+  },
+  {
+    "id": "galaxy-s26",
+    "name": "Galaxy S26",
+    "brand": "Samsung",
+    "kind": "Smartphone",
+    "category": "phones",
+    "tagline": "Flagship, compact.",
+    "summary": "Samsung's compact flagship with Galaxy AI and a 4,175 mAh battery.",
+    "description": "Galaxy S26 packs Samsung's flagship experience into its most compact size, with Galaxy AI and a 4,175 mAh battery.",
+    "image": { "src": "1598327105666-5b89351aff97", "alt": "An Android smartphone showing its home screen" },
+    "highlights": [
+      { "title": "Compact flagship", "body": "Easy one-handed use without giving up flagship features." },
+      { "title": "Galaxy AI", "body": "Intelligent features across camera, keyboard and calls." }
+    ],
+    "specs": [
+      { "label": "Battery", "value": "4,175 mAh (rated)" },
+      { "label": "Series", "value": "Galaxy S26" }
+    ]
+  },
+  {
+    "id": "galaxy-z-fold8",
+    "name": "Galaxy Z Fold8",
+    "brand": "Samsung",
+    "kind": "Foldable smartphone",
+    "category": "phones",
+    "tagline": "A tablet that fits your pocket.",
+    "summary": "Samsung's book-style foldable that opens into a tablet-sized screen. 4,660 mAh battery.",
+    "description": "Galaxy Z Fold8 opens into a large, tablet-sized display for multitasking, reading and creating, then folds shut to a phone. It has a 4,660 mAh battery. A Fold8 Ultra is also available on request.",
+    "badge": "New",
+    "image": { "src": "1610792516307-ea5acd9c3b00", "alt": "A black Samsung Galaxy smartphone with its box" },
+    "highlights": [
+      { "title": "Multitask on a big screen", "body": "Run apps side by side on the inner display." },
+      { "title": "Folds to a phone", "body": "Use the cover screen for quick replies and calls." }
+    ],
+    "specs": [
+      { "label": "Battery", "value": "4,660 mAh (rated)" },
+      { "label": "Also available", "value": "Galaxy Z Fold8 Ultra" }
+    ]
+  },
+  {
+    "id": "galaxy-z-flip8",
+    "name": "Galaxy Z Flip8",
+    "brand": "Samsung",
+    "kind": "Foldable smartphone",
+    "category": "phones",
+    "tagline": "Flip it. Pocket it.",
+    "summary": "Samsung's compact flip foldable with a 4,174 mAh battery.",
+    "description": "Galaxy Z Flip8 folds in half to fit any pocket, with a cover screen for notifications, selfies and quick replies, and a 4,174 mAh battery.",
+    "badge": "New",
+    "image": { "src": "1610945265064-0e34e5519bbf", "alt": "A violet Samsung Galaxy smartphone on a dark surface" },
+    "highlights": [
+      { "title": "Pocket-perfect", "body": "Folds to a compact square that disappears into small bags." },
+      { "title": "Hands-free shots", "body": "Stand it half-open for selfies and video calls." }
+    ],
+    "specs": [{ "label": "Battery", "value": "4,174 mAh (rated)" }]
+  },
+  {
+    "id": "pixel-11-pro-xl",
+    "name": "Pixel 11 Pro XL",
+    "brand": "Google",
+    "kind": "Smartphone",
+    "category": "phones",
+    "tagline": "Google AI, at its biggest.",
+    "summary": "Google's largest Pro Pixel, launched August 2026, with the Pixel Pro camera system.",
+    "description": "Pixel 11 Pro XL is the biggest of Google's 2026 Pixel phones, with Google's Pro camera system and Gemini built in. It's made for people who want the largest Pixel display.",
+    "badge": "New",
+    "featured": true,
+    "image": { "src": "1706412703794-d944cd3625b3", "alt": "A black Google Pixel Pro smartphone lying face down, showing its camera bar" },
+    "highlights": [
+      { "title": "Pixel Pro camera", "body": "Google's computational photography for low light, zoom and portraits." },
+      { "title": "Gemini built in", "body": "Google's AI assistant across apps, photos and search." }
+    ],
+    "specs": [
+      { "label": "Series", "value": "Pixel 11" },
+      { "label": "Launched", "value": "August 2026" }
+    ]
+  },
+  {
+    "id": "pixel-11-pro",
+    "name": "Pixel 11 Pro",
+    "brand": "Google",
+    "kind": "Smartphone",
+    "category": "phones",
+    "tagline": "Pro Pixel, pocket size.",
+    "summary": "Google's Pro camera system and AI features in a more compact Pixel.",
+    "description": "Pixel 11 Pro brings the Pixel Pro camera system and Google's AI features to a compact size.",
+    "badge": "New",
+    "image": { "src": "1635870723802-e88d76ae324e", "alt": "A white Google Pixel smartphone showing its camera bar" },
+    "highlights": [
+      { "title": "Pro camera, compact body", "body": "Pixel's best photography in a smaller phone." },
+      { "title": "Helpful AI", "body": "Call screening, photo editing and Gemini on device." }
+    ],
+    "specs": [
+      { "label": "Series", "value": "Pixel 11" },
+      { "label": "Launched", "value": "August 2026" }
+    ]
+  },
+  {
+    "id": "pixel-11",
+    "name": "Pixel 11",
+    "brand": "Google",
+    "kind": "Smartphone",
+    "category": "phones",
+    "tagline": "The everyday Pixel.",
+    "summary": "Google's 2026 standard Pixel, with Google's camera and AI features.",
+    "description": "Pixel 11 is Google's everyday phone for 2026, with Pixel's photography and Google's helpful AI features in a clean, approachable design.",
+    "badge": "New",
+    "image": { "src": "1635870723802-e88d76ae324e", "alt": "A white Google Pixel smartphone showing its camera bar" },
+    "highlights": [
+      { "title": "Pixel photography", "body": "Great shots without touching a setting." },
+      { "title": "Clean Android", "body": "Fast updates straight from Google." }
+    ],
+    "specs": [
+      { "label": "Series", "value": "Pixel 11" },
+      { "label": "Launched", "value": "August 2026" }
+    ]
+  },
+  {
+    "id": "pixel-11-pro-fold",
+    "name": "Pixel 11 Pro Fold",
+    "brand": "Google",
+    "kind": "Foldable smartphone",
+    "category": "phones",
+    "tagline": "Unfold more Pixel.",
+    "summary": "Google's foldable Pixel, thinner and lighter than before.",
+    "description": "Pixel 11 Pro Fold opens into a large inner display for multitasking and media. Google made it thinner and lighter than the previous generation.",
+    "badge": "New",
+    "image": { "src": "1706412703794-d944cd3625b3", "alt": "A black Google Pixel smartphone lying face down" },
+    "highlights": [
+      { "title": "Thinner and lighter", "body": "Google's slimmest foldable so far." },
+      { "title": "Big-screen Pixel", "body": "Split-screen apps and a roomy display for reading and video." }
+    ],
+    "specs": [
+      { "label": "Series", "value": "Pixel 11" },
+      { "label": "Announced", "value": "August 2026" }
+    ]
+  },
+  {
+    "id": "macbook-air-m5",
+    "name": "MacBook Air (M5)",
+    "brand": "Apple",
     "kind": "Laptop",
-    "category": "computing",
-    "sku": "TY-CMP-AERO14",
-    "tagline": "Featherlight. Fiercely fast.",
-    "summary": "A 1.2 kg laptop with an all-day battery and a 2.8K display that makes everything look sharper.",
-    "description": "Aero 14 puts a 2.8K 120Hz display, a silent fanless chassis and 18 hours of battery into an aluminium shell lighter than most notebooks. It wakes instantly, stays cool on your lap and shrugs off a full day of creative work.",
-    "price": 1699000,
+    "category": "laptops",
+    "tagline": "Featherlight. Seriously fast.",
+    "summary": "The M5 chip in Apple's thin-and-light laptop, available in 13-inch and 15-inch sizes.",
+    "description": "MacBook Air with M5 is Apple's thin-and-light laptop for work, study and creativity. Choose the 13-inch for portability or the 15-inch for more screen.",
     "badge": "New",
     "featured": true,
-    "image": { "src": "1496181133206-80ce9b88a853", "alt": "Aero 14 laptop open on a light wooden desk beside a notebook" },
-    "gallery": [
-      { "src": "1525547719571-a2d4ac8945e2", "alt": "Close-up of a backlit laptop keyboard glowing in a dark room" },
-      { "src": "1593642632559-0c6d3fc62b89", "alt": "Aero 14 on a calm, minimal workspace beside a window" }
-    ],
-    "colors": [
-      { "name": "Graphite", "hex": "#3b3a3f" },
-      { "name": "Silver", "hex": "#d9d9de" },
-      { "name": "Midnight Violet", "hex": "#2e2140" }
-    ],
-    "stats": [
-      { "value": "18", "unit": "hrs", "label": "Battery life" },
-      { "value": "1.2", "unit": "kg", "label": "Featherlight chassis" },
-      { "value": "120", "unit": "Hz", "label": "2.8K display" }
-    ],
+    "image": { "src": "1496181133206-80ce9b88a853", "alt": "A MacBook open on a light wooden desk beside decorative objects" },
     "highlights": [
-      { "title": "Silent by design", "body": "A fanless thermal system means zero noise, whether you're editing photos or writing at midnight." },
-      { "title": "A display that disappears", "body": "2.8K resolution, 500 nits and a 120Hz refresh rate. Text is crisp and motion stays smooth." },
-      { "title": "Charges in a coffee break", "body": "Fast charging takes you from 0 to 50% in 30 minutes over a single USB‑C cable." },
-      { "title": "Built to be carried", "body": "Unibody aluminium, 13.9 mm thin and light enough to forget it's in your bag." }
+      { "title": "M5 performance", "body": "Fast, cool and efficient for everything from spreadsheets to photo editing." },
+      { "title": "Two sizes", "body": "13-inch to carry everywhere, or 15-inch for a bigger canvas." }
     ],
     "specs": [
-      { "label": "Display", "value": "14.2″ 2.8K IPS, 120Hz, 500 nits" },
-      { "label": "Processor", "value": "10-core, up to 4.6 GHz" },
-      { "label": "Memory", "value": "16 GB LPDDR5X" },
-      { "label": "Storage", "value": "512 GB NVMe SSD" },
-      { "label": "Battery", "value": "Up to 18 hours, 65W USB‑C" },
-      { "label": "Weight", "value": "1.2 kg" },
-      { "label": "Ports", "value": "2× USB‑C (USB4), USB‑A, 3.5 mm" },
-      { "label": "Wireless", "value": "Wi‑Fi 7, Bluetooth 5.4" }
+      { "label": "Chip", "value": "Apple M5" },
+      { "label": "Sizes", "value": "13-inch, 15-inch" },
+      { "label": "Released", "value": "March 2026" }
     ]
   },
   {
-    "id": "slate-11",
-    "name": "Slate 11",
+    "id": "macbook-pro-m5",
+    "name": "MacBook Pro (M5 family)",
+    "brand": "Apple",
+    "kind": "Laptop",
+    "category": "laptops",
+    "tagline": "Pro power, unplugged.",
+    "summary": "14-inch and 16-inch MacBook Pro with M5, M5 Pro or M5 Max chips.",
+    "description": "MacBook Pro is Apple's laptop for the heaviest work: video, music production, 3D and code. Choose 14-inch or 16-inch, with M5, M5 Pro or M5 Max.",
+    "image": { "src": "1525547719571-a2d4ac8945e2", "alt": "Close-up of a backlit MacBook keyboard glowing in a dark room" },
+    "highlights": [
+      { "title": "M5 Pro and M5 Max", "body": "Workstation-class chips for demanding creative and technical work." },
+      { "title": "Built for pros", "body": "Ports, displays and battery life designed for long sessions." }
+    ],
+    "specs": [
+      { "label": "Chips", "value": "M5, M5 Pro, M5 Max" },
+      { "label": "Sizes", "value": "14-inch, 16-inch" }
+    ]
+  },
+  {
+    "id": "macbook-neo",
+    "name": "MacBook Neo",
+    "brand": "Apple",
+    "kind": "Laptop",
+    "category": "laptops",
+    "tagline": "The newest Mac laptop.",
+    "summary": "Apple's newest MacBook, introduced in March 2026.",
+    "description": "MacBook Neo joined Apple's laptop lineup in March 2026, alongside the M5 MacBook Air. Ask us about configurations and availability.",
+    "badge": "New",
+    "image": { "src": "1593642632559-0c6d3fc62b89", "alt": "A MacBook on a calm, minimal workspace beside a window" },
+    "highlights": [{ "title": "macOS at its best", "body": "Seamless with iPhone, iPad and AirPods." }],
+    "specs": [{ "label": "Introduced", "value": "March 2026" }]
+  },
+  {
+    "id": "ipad-pro-m5",
+    "name": "iPad Pro (M5)",
+    "brand": "Apple",
     "kind": "Tablet",
-    "category": "computing",
-    "sku": "TY-CMP-SLATE11",
-    "tagline": "Your canvas, unplugged.",
-    "summary": "An 11-inch tablet with a paper-feel display and pen support for sketching, notes and reading.",
-    "description": "Slate 11 pairs a laminated 11-inch display with near-zero pen latency, so sketches and handwritten notes feel natural. Quad speakers and a 12-hour battery make it just as good for the sofa.",
-    "price": 849000,
-    "featured": false,
-    "image": { "src": "1544244015-0df4b3ffc6b0", "alt": "Slate 11 tablet with a colourful wallpaper on a dark desk next to a stylus" },
-    "gallery": [
-      { "src": "1561154464-82e9adf32764", "alt": "Hands holding Slate 11 showing a home screen of apps" }
-    ],
-    "colors": [
-      { "name": "Space Grey", "hex": "#4a4a4f" },
-      { "name": "Sand", "hex": "#e6dccb" }
-    ],
-    "stats": [
-      { "value": "11", "unit": "″", "label": "Laminated display" },
-      { "value": "12", "unit": "hrs", "label": "Battery life" },
-      { "value": "4", "label": "Speaker array" }
-    ],
-    "highlights": [
-      { "title": "Ink that keeps up", "body": "9 ms pen latency with 4,096 pressure levels for sketching that feels like paper." },
-      { "title": "Room-filling sound", "body": "A quad speaker array tuned for films, calls and music." },
-      { "title": "One cable for everything", "body": "USB‑C connects to displays, drives and fast chargers." }
-    ],
-    "specs": [
-      { "label": "Display", "value": "11″ 2.4K laminated, 90Hz" },
-      { "label": "Storage", "value": "128 GB / 256 GB" },
-      { "label": "Battery", "value": "Up to 12 hours" },
-      { "label": "Pen", "value": "TY Pen support, 4,096 levels" },
-      { "label": "Audio", "value": "Quad speakers, dual mics" },
-      { "label": "Weight", "value": "480 g" }
-    ]
-  },
-  {
-    "id": "keystroke-75",
-    "name": "Keystroke 75",
-    "kind": "Mechanical keyboard",
-    "category": "computing",
-    "sku": "TY-CMP-KEY75",
-    "tagline": "Every press, perfectly placed.",
-    "summary": "A compact 75% wireless mechanical keyboard with hot-swappable switches and a gasket-mounted feel.",
-    "description": "Keystroke 75 gives you a full function row in a compact footprint. Gasket mounting softens every keystroke, hot-swap sockets let you change switches without solder, and tri-mode wireless connects to three devices.",
-    "price": 279000,
-    "badge": "Bestseller",
+    "category": "tablets",
+    "tagline": "The ultimate iPad.",
+    "summary": "Apple's most powerful iPad, with the M5 chip, in 11-inch and 13-inch sizes.",
+    "description": "iPad Pro with M5 is Apple's most advanced tablet for drawing, editing and pro apps, available in 11-inch and 13-inch sizes.",
     "featured": true,
-    "image": { "src": "1618384887929-16ec33fab9ef", "alt": "Keystroke 75 compact mechanical keyboard with orange accent keys on marble" },
-    "gallery": [
-      { "src": "1587829741301-dc798b83add3", "alt": "A low-profile white keyboard on a wooden desk" }
-    ],
-    "colors": [
-      { "name": "Carbon", "hex": "#2b2b2e" },
-      { "name": "Chalk", "hex": "#ecebe6" }
-    ],
-    "stats": [
-      { "value": "75", "unit": "%", "label": "Compact layout" },
-      { "value": "3", "label": "Paired devices" },
-      { "value": "200", "unit": "hrs", "label": "Battery, backlight off" }
-    ],
+    "image": { "src": "1585790050230-5dd28404ccb9", "alt": "Two iPad Pro tablets with colourful wallpapers side by side" },
     "highlights": [
-      { "title": "Gasket-mounted", "body": "Silicone gaskets float the plate for a softer, more even feel on every key." },
-      { "title": "Hot-swappable", "body": "Swap in any 3- or 5-pin switch in seconds, no soldering needed." },
-      { "title": "Tri-mode wireless", "body": "2.4 GHz, Bluetooth 5.1 and USB‑C, with one-tap switching." }
+      { "title": "M5 inside", "body": "Laptop-class performance in a thin tablet." },
+      { "title": "Made for Apple Pencil", "body": "Precise, low-latency drawing and note taking." }
     ],
     "specs": [
-      { "label": "Layout", "value": "75%, 84 keys" },
-      { "label": "Switches", "value": "Pre-lubed linear, hot-swappable" },
-      { "label": "Connectivity", "value": "2.4 GHz, Bluetooth 5.1, USB‑C" },
-      { "label": "Battery", "value": "4,000 mAh" },
-      { "label": "Keycaps", "value": "Double-shot PBT" },
-      { "label": "Compatibility", "value": "macOS, Windows, Linux, iPadOS" }
+      { "label": "Chip", "value": "Apple M5" },
+      { "label": "Sizes", "value": "11-inch, 13-inch" }
     ]
   },
   {
-    "id": "pulse-studio",
-    "name": "Pulse Studio",
-    "kind": "Wireless headphones",
-    "category": "audio",
-    "sku": "TY-AUD-PULSE",
-    "tagline": "Silence, then everything.",
-    "summary": "Over-ear headphones with adaptive noise cancelling, studio-tuned drivers and 40 hours of playback.",
-    "description": "Pulse Studio uses eight microphones to measure the world around you and cancel it in real time. Custom 40 mm drivers deliver a clean, wide soundstage, and memory-foam cushions keep long sessions comfortable.",
-    "price": 539000,
-    "compareAtPrice": 619000,
-    "badge": "Bestseller",
-    "featured": true,
-    "image": { "src": "1546435770-a3e426bf472b", "alt": "Pulse Studio over-ear headphones in matte black on a white background" },
-    "gallery": [
-      { "src": "1484704849700-f032a568e944", "alt": "Headphones resting on a warm wooden surface" }
-    ],
-    "colors": [
-      { "name": "Obsidian", "hex": "#1f1f22" },
-      { "name": "Fog", "hex": "#c9c9cf" },
-      { "name": "Plum", "hex": "#4b1f7e" }
-    ],
-    "stats": [
-      { "value": "40", "unit": "hrs", "label": "Playback" },
-      { "value": "8", "label": "ANC microphones" },
-      { "value": "5", "unit": "min", "label": "Charge = 4 hrs" }
-    ],
-    "highlights": [
-      { "title": "Adaptive noise cancelling", "body": "Eight mics adjust cancelling 200 times a second as the world around you changes." },
-      { "title": "Studio-tuned sound", "body": "Custom 40 mm drivers with a flat, honest response, tuned with working engineers." },
-      { "title": "Wear it all day", "body": "Memory-foam cushions and a 250 g frame that's easy to forget you're wearing." }
-    ],
-    "specs": [
-      { "label": "Drivers", "value": "40 mm dynamic, beryllium-coated" },
-      { "label": "Noise cancelling", "value": "Adaptive hybrid ANC, 8 mics" },
-      { "label": "Battery", "value": "40 hrs (ANC on)" },
-      { "label": "Codecs", "value": "LDAC, AAC, SBC" },
-      { "label": "Connectivity", "value": "Bluetooth 5.3, multipoint, USB‑C audio" },
-      { "label": "Weight", "value": "250 g" }
-    ]
-  },
-  {
-    "id": "orbit-buds",
-    "name": "Orbit Buds Pro",
-    "kind": "True wireless earbuds",
-    "category": "audio",
-    "sku": "TY-AUD-ORBIT",
-    "tagline": "Small enough to forget. Too good to.",
-    "summary": "Featherweight earbuds with active noise cancelling, spatial audio and a pocketable charging case.",
-    "description": "Orbit Buds Pro weigh 4.6 g each yet fit 11 mm drivers, active noise cancelling and spatial audio. The case adds three full charges and tops up on any wireless pad.",
-    "price": 309000,
+    "id": "ipad-air-m4",
+    "name": "iPad Air (M4)",
+    "brand": "Apple",
+    "kind": "Tablet",
+    "category": "tablets",
+    "tagline": "Serious performance. Light as air.",
+    "summary": "The M4 chip in a light iPad, available in 11-inch and 13-inch sizes.",
+    "description": "iPad Air with M4 arrived in March 2026, bringing more performance to Apple's lightweight iPad in 11-inch and 13-inch sizes.",
     "badge": "New",
-    "featured": false,
-    "image": { "src": "1606220588913-b3aacb4d2f46", "alt": "Orbit Buds Pro in their charging case under deep red light" },
+    "image": { "src": "1542751110-97427bbecf20", "alt": "A hand holding an iPad with a colourful wallpaper over a desk" },
+    "highlights": [
+      { "title": "M4 performance", "body": "Fast for study, creative apps and gaming." },
+      { "title": "Two sizes", "body": "11-inch or 13-inch, whichever suits how you work." }
+    ],
+    "specs": [
+      { "label": "Chip", "value": "Apple M4" },
+      { "label": "Sizes", "value": "11-inch, 13-inch" },
+      { "label": "Released", "value": "March 2026" }
+    ]
+  },
+  {
+    "id": "ipad-a16",
+    "name": "iPad (A16)",
+    "brand": "Apple",
+    "kind": "Tablet",
+    "category": "tablets",
+    "tagline": "Everything iPad. For everyone.",
+    "summary": "Apple's everyday iPad with the A16 chip.",
+    "description": "iPad with A16 is the simplest way into iPad: great for school, streaming, reading and video calls.",
+    "image": { "src": "1544244015-0df4b3ffc6b0", "alt": "An iPad with a colourful wallpaper on a dark desk next to a stylus" },
+    "highlights": [
+      { "title": "A16 chip", "body": "Smooth for everyday apps, streaming and study." },
+      { "title": "For the whole family", "body": "An easy first iPad for school and home." }
+    ],
+    "specs": [{ "label": "Chip", "value": "A16" }]
+  },
+  {
+    "id": "ipad-mini",
+    "name": "iPad mini (A17 Pro)",
+    "brand": "Apple",
+    "kind": "Tablet",
+    "category": "tablets",
+    "tagline": "Mega power. Mini size.",
+    "summary": "The compact iPad with the A17 Pro chip and Apple Pencil Pro support.",
+    "description": "iPad mini packs the A17 Pro chip into Apple's most portable iPad. It's perfect for reading, notes and gaming on the go, and it works with Apple Pencil Pro.",
+    "image": { "src": "1561154464-82e9adf32764", "alt": "Hands holding an iPad showing a home screen of apps" },
+    "highlights": [
+      { "title": "Pocketable power", "body": "A17 Pro in Apple's smallest iPad." },
+      { "title": "Apple Pencil Pro", "body": "Notes and sketches wherever you are." }
+    ],
+    "specs": [
+      { "label": "Chip", "value": "A17 Pro" },
+      { "label": "Pencil", "value": "Apple Pencil Pro support" }
+    ]
+  },
+  {
+    "id": "galaxy-tab-s12-ultra",
+    "name": "Galaxy Tab S12 Ultra",
+    "brand": "Samsung",
+    "kind": "Tablet",
+    "category": "tablets",
+    "tagline": "The biggest Galaxy canvas.",
+    "summary": "Samsung's 14.6-inch flagship tablet for work, creativity and entertainment.",
+    "description": "Galaxy Tab S12 Ultra is Samsung's largest flagship tablet, with a 14.6-inch display for multitasking, drawing and films. A Tab S12+ is also available on request.",
+    "badge": "New",
+    "image": { "src": "1589739900243-4b52cd9b104e", "alt": "A tablet with a stylus in a case on a wooden table" },
+    "highlights": [
+      { "title": "14.6-inch display", "body": "Room for side-by-side apps and big-screen streaming." },
+      { "title": "Works with Galaxy", "body": "Continue tasks from your Galaxy phone." }
+    ],
+    "specs": [
+      { "label": "Display", "value": "14.6-inch" },
+      { "label": "Also available", "value": "Galaxy Tab S12+" }
+    ]
+  },
+  {
+    "id": "airpods-max-2",
+    "name": "AirPods Max 2",
+    "brand": "Apple",
+    "kind": "Over-ear headphones",
+    "category": "audio",
+    "tagline": "Sound, sculpted.",
+    "summary": "Apple's flagship over-ear headphones, newly updated, with active noise cancellation.",
+    "description": "AirPods Max 2 is Apple's over-ear headphone, with active noise cancellation, immersive spatial audio and a premium design. It is also available in the new (PRODUCT)RED edition.",
+    "badge": "New",
+    "featured": true,
+    "image": { "src": "1625245488600-f03fef636a3c", "alt": "Silver AirPods Max over-ear headphones on a pale background" },
     "gallery": [
-      { "src": "1590658268037-6bf12165a8df", "alt": "Several pairs of earbuds and cases on a lavender surface" }
-    ],
-    "colors": [
-      { "name": "Onyx", "hex": "#151517" },
-      { "name": "Pearl", "hex": "#f1f1f3" }
-    ],
-    "stats": [
-      { "value": "32", "unit": "hrs", "label": "With case" },
-      { "value": "4.6", "unit": "g", "label": "Per earbud" },
-      { "value": "IP", "unit": "X5", "label": "Sweat resistant" }
+      { "src": "1613040809024-b4ef7ba99bc3", "alt": "Pink AirPods Max headphones against a soft pink backdrop" }
     ],
     "highlights": [
-      { "title": "Noise cancelling, shrunk", "body": "Hybrid ANC in a 4.6 g earbud, with a transparency mode for when you need to hear." },
-      { "title": "Spatial audio", "body": "Head tracking places sound around you for films and live recordings." },
-      { "title": "Wireless charging", "body": "Drop the case on any Qi pad, or use USB‑C fast charge." }
+      { "title": "Active noise cancellation", "body": "Blocks out the world so you can focus on the music." },
+      { "title": "Spatial audio", "body": "Theatre-like sound for films and music." },
+      { "title": "(PRODUCT)RED edition", "body": "Also available in the new (RED) finish." }
     ],
     "specs": [
-      { "label": "Drivers", "value": "11 mm dynamic" },
-      { "label": "Noise cancelling", "value": "Hybrid ANC, transparency mode" },
-      { "label": "Battery", "value": "8 hrs buds, 32 hrs with case" },
-      { "label": "Water resistance", "value": "IPX5" },
-      { "label": "Charging", "value": "USB‑C, Qi wireless" }
+      { "label": "Type", "value": "Over-ear, wireless" },
+      { "label": "Noise control", "value": "Active noise cancellation" }
     ]
   },
   {
-    "id": "halo-on-ear",
-    "name": "Halo On‑Ear",
-    "kind": "Wired headphones",
+    "id": "airpods-pro-3",
+    "name": "AirPods Pro 3",
+    "brand": "Apple",
+    "kind": "Wireless earbuds",
     "category": "audio",
-    "sku": "TY-AUD-HALO",
-    "tagline": "Classic wire. Modern clarity.",
-    "summary": "Lightweight wired on-ear headphones with a detachable cable and a warm, natural sound.",
-    "description": "Halo On‑Ear is built for listeners who like a cable. 32-ohm drivers run straight from a phone or laptop, the cable detaches for easy replacement, and the folding frame packs flat.",
-    "price": 199000,
-    "featured": false,
-    "image": { "src": "1583394838336-acd977736f90", "alt": "Halo On-Ear wired headphones in black on a white background" },
-    "gallery": [],
-    "colors": [
-      { "name": "Black", "hex": "#1d1d1f" },
-      { "name": "Tan", "hex": "#b98a5e" }
-    ],
-    "stats": [
-      { "value": "32", "unit": "Ω", "label": "Easy to drive" },
-      { "value": "180", "unit": "g", "label": "Lightweight" },
-      { "value": "0", "unit": "ms", "label": "Latency" }
+    "tagline": "Pro sound. Built-in heart rate.",
+    "summary": "Apple's pro earbuds with active noise cancellation and heart-rate sensing for workouts.",
+    "description": "AirPods Pro 3 combine active noise cancellation and adaptive audio with heart-rate sensing for workouts, in a compact case that fits any pocket.",
+    "badge": "Popular",
+    "image": { "src": "1675865254433-6ba341f0f00b", "alt": "AirPods Pro earbuds beside their open charging case" },
+    "gallery": [
+      { "src": "1572569511254-d8f925fe2cbb", "alt": "AirPods Pro in their charging case on a pink surface" }
     ],
     "highlights": [
-      { "title": "Zero latency", "body": "A wired connection means perfect sync for music production and gaming." },
-      { "title": "Detachable cable", "body": "A standard 3.5 mm cable that's easy to replace or upgrade." }
+      { "title": "Active noise cancellation", "body": "Quiet commutes and focused work." },
+      { "title": "Heart-rate sensing", "body": "Track workouts straight from your ears." }
     ],
     "specs": [
-      { "label": "Drivers", "value": "40 mm dynamic, 32 Ω" },
-      { "label": "Frequency response", "value": "15 Hz – 25 kHz" },
-      { "label": "Cable", "value": "1.2 m detachable, 3.5 mm" },
-      { "label": "Weight", "value": "180 g" }
+      { "label": "Noise control", "value": "Active noise cancellation, transparency" },
+      { "label": "Health", "value": "Heart-rate sensing" }
     ]
   },
   {
-    "id": "resonance-monitors",
-    "name": "Resonance R5",
-    "kind": "Studio monitors (pair)",
+    "id": "airpods",
+    "name": "AirPods",
+    "brand": "Apple",
+    "kind": "Wireless earbuds",
     "category": "audio",
-    "sku": "TY-AUD-R5",
-    "tagline": "The truth, at any volume.",
-    "summary": "Active bookshelf monitors with a 5-inch woofer, silk-dome tweeter and room-tuning controls.",
-    "description": "Resonance R5 monitors give you an accurate, uncoloured picture of your mix. Bi-amplified 50 W drivers, a front-firing port and rear room controls make them a good fit for small studios and desks.",
-    "price": 669000,
-    "featured": false,
-    "image": { "src": "1545454675-3531b543be5d", "alt": "A Resonance R5 bookshelf monitor speaker in dark wood against a teal wall" },
-    "gallery": [],
-    "colors": [
-      { "name": "Walnut", "hex": "#5a3d2b" },
-      { "name": "Matte Black", "hex": "#202022" }
+    "tagline": "Iconic. Effortless.",
+    "summary": "Apple's everyday wireless earbuds, with instant pairing to iPhone.",
+    "description": "AirPods connect to your iPhone in a tap and switch between your Apple devices automatically. They're light and comfortable, with a pocket-sized charging case.",
+    "image": { "src": "1600294037681-c80b4cb5b434", "alt": "White AirPods beside their charging case on a white surface" },
+    "highlights": [
+      { "title": "One-tap setup", "body": "Pairs instantly with iPhone, iPad and Mac." },
+      { "title": "All-day comfort", "body": "A light, open fit you can wear for hours." }
     ],
+    "specs": [{ "label": "Type", "value": "Wireless earbuds" }]
+  },
+  {
+    "id": "galaxy-buds4-pro",
+    "name": "Galaxy Buds4 Pro",
+    "brand": "Samsung",
+    "kind": "Wireless earbuds",
+    "category": "audio",
+    "tagline": "Bigger sound from a smaller bud.",
+    "summary": "Samsung's pro earbuds with a woofer diaphragm 19.8% larger than Buds3 Pro and 24-bit/96 kHz audio.",
+    "description": "Galaxy Buds4 Pro launched with the Galaxy S26 series. A wider woofer with a diaphragm 19.8% larger than Galaxy Buds3 Pro's gives deeper sound, and Samsung's Seamless Codec streams 24-bit/96 kHz audio from Galaxy phones.",
+    "badge": "New",
+    "image": { "src": "1606220588913-b3aacb4d2f46", "alt": "Dark wireless earbuds and their case under deep red light" },
     "stats": [
-      { "value": "2×50", "unit": "W", "label": "Bi-amplified" },
-      { "value": "5", "unit": "″", "label": "Kevlar woofer" },
-      { "value": "48", "unit": "Hz", "label": "Low-end extension" }
+      { "value": "19.8", "unit": "%", "label": "Larger woofer diaphragm*" },
+      { "value": "24", "unit": "-bit", "label": "Hi-res with Galaxy" }
     ],
     "highlights": [
-      { "title": "Room tuning", "body": "Desk and wall EQ switches compensate for wherever the monitors end up." },
-      { "title": "Every input", "body": "XLR, TRS, RCA and Bluetooth 5.3 for studio and everyday listening." }
+      { "title": "Wider woofer", "body": "*Diaphragm 19.8% larger than Galaxy Buds3 Pro, for fuller bass." },
+      { "title": "Hi-res with Galaxy", "body": "24-bit/96 kHz via Samsung Seamless Codec on Galaxy phones." }
     ],
     "specs": [
-      { "label": "Drivers", "value": "5″ Kevlar woofer, 1″ silk dome tweeter" },
-      { "label": "Amplification", "value": "2×50 W Class D per speaker" },
-      { "label": "Frequency response", "value": "48 Hz – 22 kHz" },
-      { "label": "Inputs", "value": "XLR, TRS, RCA, Bluetooth 5.3" }
+      { "label": "Audio", "value": "24-bit/96 kHz (Samsung Seamless Codec)" },
+      { "label": "Best with", "value": "Galaxy smartphones" }
     ]
   },
   {
-    "id": "arc-watch",
-    "name": "Arc Watch 2",
+    "id": "galaxy-buds4",
+    "name": "Galaxy Buds4",
+    "brand": "Samsung",
+    "kind": "Wireless earbuds",
+    "category": "audio",
+    "tagline": "Everyday Galaxy sound.",
+    "summary": "Samsung's everyday earbuds, launched alongside the Galaxy S26 series.",
+    "description": "Galaxy Buds4 bring easy pairing and great sound to every Galaxy phone. They launched with the Galaxy S26 series.",
+    "badge": "New",
+    "image": { "src": "1590658165737-15a047b7c0b0", "alt": "Wireless earbuds held in an open palm" },
+    "highlights": [{ "title": "Made for Galaxy", "body": "Quick pairing and seamless switching across Galaxy devices." }],
+    "specs": [{ "label": "Launched with", "value": "Galaxy S26 series" }]
+  },
+  {
+    "id": "apple-watch-series-12",
+    "name": "Apple Watch Series 12",
+    "brand": "Apple",
     "kind": "Smartwatch",
     "category": "wearables",
-    "sku": "TY-WRB-ARC2",
-    "tagline": "Time, beautifully kept.",
-    "summary": "A ceramic smartwatch with a sapphire display, health sensors and a seven-day battery.",
-    "description": "Arc Watch 2 tracks heart rate, sleep, blood oxygen and over 100 workouts, and still lasts a full week between charges. The always-on sapphire display stays readable in direct sun.",
-    "price": 469000,
+    "tagline": "Your health, on your wrist.",
+    "summary": "Apple's latest everyday smartwatch, including a new (PRODUCT)RED edition.",
+    "description": "Apple Watch Series 12 is Apple's newest everyday smartwatch for fitness, health and staying connected. It is also available in the (PRODUCT)RED collection.",
     "badge": "New",
     "featured": true,
-    "image": { "src": "1523275335684-37898b6baf30", "alt": "Arc Watch 2 in white with a matching sport strap on a white surface" },
-    "gallery": [
-      { "src": "1498049794561-7780e7231661", "alt": "Arc Watch 2 in an everyday carry flat lay on a white desk" }
+    "image": { "src": "1551816230-ef5deaed4a26", "alt": "An Apple Watch with its app grid showing, on a white surface" },
+    "gallery": [{ "src": "1434493789847-2f02dc6ca35d", "alt": "A person tapping an Apple Watch on their wrist" }],
+    "highlights": [
+      { "title": "Health and fitness", "body": "Activity, workouts and sleep, tracked from your wrist." },
+      { "title": "Stay connected", "body": "Calls, messages and notifications without reaching for your phone." }
     ],
+    "specs": [{ "label": "Works with", "value": "iPhone" }]
+  },
+  {
+    "id": "apple-watch-ultra-4",
+    "name": "Apple Watch Ultra 4",
+    "brand": "Apple",
+    "kind": "Smartwatch",
+    "category": "wearables",
+    "tagline": "Built for the extremes.",
+    "summary": "Apple's most rugged and capable watch, in Black and Natural finishes.",
+    "description": "Apple Watch Ultra 4 is Apple's toughest watch, built for endurance athletes, divers and adventurers, in Black or Natural finishes.",
+    "badge": "New",
+    "image": { "src": "1617625802912-cde586faf331", "alt": "A dark Apple Watch with a sport band on a yellow surface" },
     "colors": [
-      { "name": "Ceramic White", "hex": "#f2f2f2" },
-      { "name": "Slate", "hex": "#3d3e44" }
-    ],
-    "stats": [
-      { "value": "7", "unit": "days", "label": "Battery life" },
-      { "value": "100", "unit": "+", "label": "Workout modes" },
-      { "value": "5", "unit": "ATM", "label": "Water resistant" }
+      { "name": "Black", "hex": "#1c1c1e" },
+      { "name": "Natural", "hex": "#c8c2b6" }
     ],
     "highlights": [
-      { "title": "A week per charge", "body": "Seven days of typical use, or 30 hours with continuous GPS." },
-      { "title": "Health, in focus", "body": "Heart rate, SpO₂, sleep stages and stress, all in one clear daily summary." },
-      { "title": "Sapphire and ceramic", "body": "Scratch-resistant materials that still look new after a year." }
+      { "title": "Rugged by design", "body": "Made for trails, oceans and long races." },
+      { "title": "Two finishes", "body": "Black or Natural." }
     ],
     "specs": [
-      { "label": "Display", "value": "1.4″ AMOLED, sapphire glass" },
-      { "label": "Case", "value": "42 mm ceramic" },
-      { "label": "Sensors", "value": "Optical HR, SpO₂, accelerometer, gyroscope" },
-      { "label": "Battery", "value": "Up to 7 days" },
-      { "label": "Water resistance", "value": "5 ATM" },
-      { "label": "Compatibility", "value": "iOS and Android" }
+      { "label": "Finishes", "value": "Black, Natural" },
+      { "label": "Works with", "value": "iPhone" }
     ]
   },
   {
-    "id": "lumen-x1",
-    "name": "Lumen X1",
-    "kind": "Mirrorless camera",
-    "category": "imaging",
-    "sku": "TY-IMG-LUMENX1",
-    "tagline": "Light, caught honestly.",
-    "summary": "A full-frame mirrorless camera with in-body stabilisation, 6K video and a weather-sealed body.",
-    "description": "Lumen X1 pairs a 33 MP full-frame sensor with 7-stop in-body stabilisation and subject-tracking autofocus. It records oversampled 6K video and is sealed against dust and rain.",
-    "price": 2349000,
-    "featured": false,
-    "image": { "src": "1516035069371-29a1b244cc32", "alt": "Lumen X1 mirrorless camera and lenses on a dark surface" },
-    "gallery": [],
-    "colors": [{ "name": "Black", "hex": "#151517" }],
-    "stats": [
-      { "value": "33", "unit": "MP", "label": "Full-frame sensor" },
-      { "value": "7", "unit": "stops", "label": "Stabilisation" },
-      { "value": "6K", "label": "Oversampled video" }
-    ],
+    "id": "galaxy-watch9",
+    "name": "Galaxy Watch9",
+    "brand": "Samsung",
+    "kind": "Smartwatch",
+    "category": "wearables",
+    "tagline": "Wellness, around the clock.",
+    "summary": "Samsung's latest smartwatch for health tracking and Galaxy connectivity.",
+    "description": "Galaxy Watch9 is Samsung's newest smartwatch, tracking health and fitness and working seamlessly with Galaxy phones. Ask us about available sizes, including 44 mm.",
+    "badge": "New",
+    "image": { "src": "1523275335684-37898b6baf30", "alt": "A round white smartwatch with a matching strap on a white surface" },
     "highlights": [
-      { "title": "Autofocus that sees", "body": "Subject tracking for people, animals and vehicles, even in low light." },
-      { "title": "Weather sealed", "body": "Gasketed magnesium body built for rain, dust and travel." }
+      { "title": "Health insights", "body": "Sleep, activity and heart health at a glance." },
+      { "title": "Made for Galaxy", "body": "Notifications, calls and controls from your wrist." }
     ],
-    "specs": [
-      { "label": "Sensor", "value": "33 MP full-frame BSI CMOS" },
-      { "label": "Stabilisation", "value": "5-axis IBIS, up to 7 stops" },
-      { "label": "Video", "value": "6K 30p, 4K 60p, 10-bit" },
-      { "label": "Viewfinder", "value": "3.69M-dot OLED" },
-      { "label": "Weight", "value": "658 g (body)" }
-    ]
+    "specs": [{ "label": "Works with", "value": "Android (best with Galaxy)" }]
   },
   {
-    "id": "skyline-mini",
-    "name": "Skyline Mini",
-    "kind": "Camera drone",
-    "category": "imaging",
-    "sku": "TY-IMG-SKYMINI",
-    "tagline": "The view from up there.",
-    "summary": "A 249 g folding drone with a 4K stabilised camera, obstacle sensing and 34-minute flights.",
-    "description": "Skyline Mini folds smaller than a water bottle and weighs under 250 g, so in many regions it needs no registration. A 3-axis gimbal keeps 4K footage smooth, and obstacle sensing helps you fly with confidence.",
-    "price": 999000,
-    "featured": true,
-    "image": { "src": "1507582020474-9a35b7d455d9", "alt": "Skyline Mini drone flying low over a calm blue lake" },
-    "gallery": [
-      { "src": "1473968512647-3e447244af8f", "alt": "Skyline Mini hovering above a dense pine forest" }
-    ],
-    "colors": [
-      { "name": "Storm Grey", "hex": "#5b5d63" },
-      { "name": "Arctic", "hex": "#f3f4f6" }
-    ],
-    "stats": [
-      { "value": "249", "unit": "g", "label": "Take-off weight" },
-      { "value": "34", "unit": "min", "label": "Flight time" },
-      { "value": "4K", "label": "60fps HDR" }
-    ],
-    "highlights": [
-      { "title": "Under 250 grams", "body": "Light enough to travel anywhere, and exempt from registration in many regions." },
-      { "title": "3-axis gimbal", "body": "Mechanical stabilisation for smooth 4K footage even in wind." },
-      { "title": "Fly with confidence", "body": "Forward and downward sensors with automatic return-to-home." }
-    ],
-    "specs": [
-      { "label": "Camera", "value": "1/1.3″ CMOS, 48 MP" },
-      { "label": "Video", "value": "4K 60fps HDR" },
-      { "label": "Flight time", "value": "Up to 34 minutes" },
-      { "label": "Range", "value": "10 km video transmission" },
-      { "label": "Weight", "value": "249 g" }
-    ]
-  },
-  {
-    "id": "stage-keys-61",
-    "name": "Stage Keys 61",
-    "kind": "MIDI keyboard controller",
+    "id": "digital-piano-88",
+    "name": "88-Key Digital Piano",
+    "kind": "Keyboard",
     "category": "instruments",
-    "sku": "TY-INS-SK61",
-    "tagline": "Play it like you mean it.",
-    "summary": "A 61-key semi-weighted controller with aftertouch, assignable pads and plug-and-play setup.",
-    "description": "Stage Keys 61 has a semi-weighted keybed with channel aftertouch that responds to every nuance of your playing. Sixteen velocity pads, eight endless encoders and class-compliant USB‑C work with any DAW.",
-    "price": 619000,
-    "badge": "Limited",
+    "tagline": "The feel of a real piano.",
+    "summary": "Full-size 88-key digital pianos for home, church and stage. Ask us about brands in stock.",
+    "description": "A full 88-key digital piano gives you the range of an acoustic piano with headphone practice and no tuning. We stock models for beginners, worship teams and performing pianists. Tell us what you need and we'll recommend the right one.",
     "featured": true,
-    "image": { "src": "1571974599782-87624638275e", "alt": "Close-up of piano keys in soft, warm light" },
-    "gallery": [
-      { "src": "1511379938547-c1f69419868d", "alt": "A sunlit home studio with acoustic guitars and a keyboard" },
-      { "src": "1598488035139-bdbb2231ce04", "alt": "A music studio desk glowing in violet and amber light" }
-    ],
-    "colors": [{ "name": "Studio Black", "hex": "#18181a" }],
-    "stats": [
-      { "value": "61", "label": "Semi-weighted keys" },
-      { "value": "16", "label": "Velocity pads" },
-      { "value": "0", "unit": "drivers", "label": "Class compliant" }
-    ],
+    "image": { "src": "1520523839897-bd0b52f945a0", "alt": "Close-up of piano keys in low, warm light" },
+    "gallery": [{ "src": "1552422535-c45813c61732", "alt": "Hands playing a piano" }],
     "highlights": [
-      { "title": "Expressive keybed", "body": "Semi-weighted action with channel aftertouch for leads that breathe." },
-      { "title": "Built for performance", "body": "Pads, encoders and transport controls that map to your DAW automatically." }
+      { "title": "Full 88-key range", "body": "Play every piece, from classical to contemporary worship." },
+      { "title": "Practise any time", "body": "Headphone practice that won't disturb the house." }
     ],
     "specs": [
-      { "label": "Keys", "value": "61 semi-weighted, velocity & aftertouch" },
-      { "label": "Controls", "value": "16 RGB pads, 8 endless encoders, 9 faders" },
-      { "label": "Connectivity", "value": "USB‑C, 5-pin MIDI out, sustain input" },
-      { "label": "Compatibility", "value": "Class compliant: macOS, Windows, iPadOS" }
+      { "label": "Keys", "value": "88, full-size" },
+      { "label": "Brands", "value": "Ask about current stock" }
     ]
   },
   {
-    "id": "maker-lab-kit",
-    "name": "Maker Lab Kit",
-    "kind": "Electronics kit",
+    "id": "arranger-keyboard-61",
+    "name": "61-Key Arranger Keyboard",
+    "kind": "Keyboard",
     "category": "instruments",
-    "sku": "TY-INS-MAKER",
-    "tagline": "Ideas, wired up.",
-    "summary": "Over 200 components, a microcontroller and guided projects, from blinking lights to robotics.",
-    "description": "Maker Lab Kit has everything you need to start building electronics: a microcontroller board, sensors, displays, motors and breadboards, all organised in a stackable case with 30 guided projects.",
-    "price": 229000,
-    "featured": false,
-    "image": { "src": "1555664424-778a1e5e1b48", "alt": "Electronics components, a microcontroller and sensors laid out neatly" },
-    "gallery": [
-      { "src": "1581092160562-40aa08e78837", "alt": "An engineer sketching a circuit design at a workbench" }
-    ],
-    "colors": [{ "name": "Lab Edition", "hex": "#2b6cb0" }],
-    "stats": [
-      { "value": "200", "unit": "+", "label": "Components" },
-      { "value": "30", "label": "Guided projects" },
-      { "value": "12", "unit": "+", "label": "Ages" }
-    ],
+    "tagline": "A whole band under your fingers.",
+    "summary": "Portable 61-key keyboards with built-in sounds and rhythms for practice and performance.",
+    "description": "Arranger keyboards put hundreds of sounds and accompaniment styles in a portable 61-key instrument. They're ideal for learning, rehearsals and live gigs.",
+    "image": { "src": "1571974599782-87624638275e", "alt": "Keyboard keys in soft, warm light" },
     "highlights": [
-      { "title": "Learn by building", "body": "Thirty projects, from first circuits to sensor-driven robots." },
-      { "title": "Organised to last", "body": "A labelled, stackable case keeps every resistor in its place." }
+      { "title": "Built-in band", "body": "Rhythms and accompaniment styles to play along with." },
+      { "title": "Portable", "body": "Light enough for rehearsals and small venues." }
     ],
     "specs": [
-      { "label": "Board", "value": "32-bit microcontroller, Wi‑Fi + Bluetooth" },
-      { "label": "Includes", "value": "Sensors, OLED display, servos, breadboards" },
-      { "label": "Projects", "value": "30 guided, with online lessons" }
+      { "label": "Keys", "value": "61" },
+      { "label": "Brands", "value": "Ask about current stock" }
+    ]
+  },
+  {
+    "id": "studio-condenser-mic",
+    "name": "Studio Condenser Microphone",
+    "kind": "Microphone",
+    "category": "instruments",
+    "tagline": "Every detail, captured.",
+    "summary": "Professional condenser microphones for vocals, podcasts and acoustic recording.",
+    "description": "Condenser microphones capture the detail and air of vocals and acoustic instruments, which makes them the studio standard for recording. Ask us about models, shock mounts and pop filters.",
+    "image": { "src": "1478737270239-2f02b77fc618", "alt": "A studio condenser microphone in a shock mount, lit against a dark background" },
+    "highlights": [
+      { "title": "Studio clarity", "body": "Detailed, natural sound for vocals and instruments." },
+      { "title": "Complete setups", "body": "We'll match you with stands, mounts and cables." }
+    ],
+    "specs": [
+      { "label": "Type", "value": "Condenser" },
+      { "label": "Best for", "value": "Studio vocals, podcasts, acoustic instruments" }
+    ]
+  },
+  {
+    "id": "broadcast-dynamic-mic",
+    "name": "Broadcast Dynamic Microphone",
+    "kind": "Microphone",
+    "category": "instruments",
+    "tagline": "The voice of every broadcast.",
+    "summary": "Pro dynamic microphones for podcasts, radio and streaming.",
+    "description": "Broadcast dynamic microphones give a warm, focused voice and reject room noise, which is why podcasters, streamers and radio presenters use them.",
+    "image": { "src": "1590602847861-f357a9332bbc", "alt": "A broadcast dynamic microphone on a boom arm in a dark studio" },
+    "highlights": [
+      { "title": "Focused sound", "body": "Picks up your voice and rejects the room." },
+      { "title": "Podcast-ready", "body": "Pairs with boom arms and audio interfaces." }
+    ],
+    "specs": [
+      { "label": "Type", "value": "Dynamic" },
+      { "label": "Best for", "value": "Podcasts, streaming, radio" }
+    ]
+  },
+  {
+    "id": "handheld-vocal-mic",
+    "name": "Handheld Vocal Microphone",
+    "kind": "Microphone",
+    "category": "instruments",
+    "tagline": "Made for the stage.",
+    "summary": "Durable handheld microphones for live vocals, churches and events.",
+    "description": "Handheld vocal microphones are built to take the knocks of live performance and still sound clear. They're ideal for worship teams, MCs and bands. Wired and wireless options are available.",
+    "image": { "src": "1516280440614-37939bbacd81", "alt": "A handheld vocal microphone lit against a dark background" },
+    "highlights": [
+      { "title": "Road-tough", "body": "Built for nightly use on stage." },
+      { "title": "Wired or wireless", "body": "Tell us your setup and we'll advise." }
+    ],
+    "specs": [
+      { "label": "Type", "value": "Handheld vocal" },
+      { "label": "Options", "value": "Wired and wireless" }
+    ]
+  },
+  {
+    "id": "acoustic-drum-set",
+    "name": "Acoustic Drum Set",
+    "kind": "Drum set",
+    "category": "instruments",
+    "tagline": "Feel every hit.",
+    "summary": "Complete acoustic drum kits with options for shells, hardware and cymbals.",
+    "description": "Complete acoustic drum sets for churches, studios and bands, with options for shells, hardware and cymbals. Tell us your space and style and we'll put together the right kit.",
+    "featured": true,
+    "image": { "src": "1524230659092-07f99a75c013", "alt": "A drum kit with cymbals photographed up close" },
+    "gallery": [{ "src": "1519892300165-cb5542fb47c7", "alt": "Drumsticks resting on a snare drum" }],
+    "highlights": [
+      { "title": "Complete kits", "body": "Shells, hardware and cymbals, ready to play." },
+      { "title": "Built for worship and stage", "body": "Kits sized for churches, studios and gigs." }
+    ],
+    "specs": [
+      { "label": "Includes", "value": "Shells and hardware; cymbal packs available" },
+      { "label": "Brands", "value": "Ask about current stock" }
     ]
   }
 ]

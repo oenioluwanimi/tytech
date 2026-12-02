@@ -7,6 +7,8 @@ const image = z.object({
   alt: z.string(),
 });
 
+export const BRANDS = ['Apple', 'Samsung', 'Google'] as const;
+
 const categories = defineCollection({
   loader: file('src/data/categories.json'),
   schema: z.object({
@@ -22,20 +24,20 @@ const products = defineCollection({
   loader: file('src/data/products.json'),
   schema: z.object({
     name: z.string(),
+    /** Manufacturer. Omitted for instruments until stocked brands are confirmed. */
+    brand: z.enum(BRANDS).optional(),
     kind: z.string(),
     category: reference('categories'),
-    sku: z.string(),
     tagline: z.string(),
     summary: z.string(),
     description: z.string(),
-    price: z.number().positive(),
-    compareAtPrice: z.number().positive().optional(),
-    badge: z.enum(['New', 'Bestseller', 'Limited']).optional(),
+    badge: z.enum(['New', 'Popular', 'Limited']).optional(),
     featured: z.boolean().default(false),
     inStock: z.boolean().default(true),
     image,
     gallery: z.array(image).default([]),
-    colors: z.array(z.object({ name: z.string(), hex: z.string() })).min(1),
+    /** Only list finishes you can actually supply; the selector hides when empty. */
+    colors: z.array(z.object({ name: z.string(), hex: z.string() })).default([]),
     stats: z
       .array(z.object({ value: z.string(), unit: z.string().optional(), label: z.string() }))
       .max(4)

@@ -1,17 +1,17 @@
 import { useStore } from '@nanostores/react';
-import { $bagCount, openBag } from '@/stores/bag';
+import { $quoteCount, openQuote } from '@/stores/quote';
 import Icon from './Icon';
-import styles from './BagButton.module.css';
+import styles from './QuoteButton.module.css';
 
-export default function BagButton() {
-  const count = useStore($bagCount);
+export default function QuoteButton() {
+  const count = useStore($quoteCount);
 
   return (
     <button
       type="button"
       className={styles.button}
-      onClick={openBag}
-      aria-label={count ? `Bag, ${count} item${count === 1 ? '' : 's'}` : 'Bag, empty'}
+      onClick={openQuote}
+      aria-label={count ? `Quote list, ${count} item${count === 1 ? '' : 's'}` : 'Quote list, empty'}
       aria-haspopup="dialog"
     >
       <Icon name="bag" size={20} />

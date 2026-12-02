@@ -13,12 +13,12 @@ export interface NavGroup {
 
 export const primaryNav: NavLink[] = [
   { label: 'Shop', href: '/shop' },
-  { label: 'Computing', href: '/shop/computing' },
+  { label: 'Phones', href: '/shop/phones' },
+  { label: 'Laptops', href: '/shop/laptops' },
+  { label: 'Tablets', href: '/shop/tablets' },
   { label: 'Audio', href: '/shop/audio' },
   { label: 'Wearables', href: '/shop/wearables' },
-  { label: 'Imaging', href: '/shop/imaging' },
   { label: 'Instruments', href: '/shop/instruments' },
-  { label: 'About', href: '/about' },
   { label: 'Support', href: '/support' },
 ];
 
@@ -27,10 +27,11 @@ export const footerNav: NavGroup[] = [
     title: 'Shop',
     links: [
       { label: 'All products', href: '/shop' },
-      { label: 'Computing', href: '/shop/computing' },
+      { label: 'Phones', href: '/shop/phones' },
+      { label: 'Laptops', href: '/shop/laptops' },
+      { label: 'Tablets', href: '/shop/tablets' },
       { label: 'Audio', href: '/shop/audio' },
       { label: 'Wearables', href: '/shop/wearables' },
-      { label: 'Imaging', href: '/shop/imaging' },
       { label: 'Instruments', href: '/shop/instruments' },
     ],
   },

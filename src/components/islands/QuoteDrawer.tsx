@@ -1,28 +1,20 @@
 import { useEffect, useRef } from 'react';
 import { useStore } from '@nanostores/react';
-import {
-  $bag,
-  $bagOpen,
-  $bagSubtotal,
-  closeBag,
-  removeFromBag,
-  setQuantity,
-} from '@/stores/bag';
-import { formatPrice } from '@/lib/format';
+import { $quote, $quoteOpen, closeQuote, removeFromQuote, setQuantity } from '@/stores/quote';
+import { enquiryChannel, enquiryHref } from '@/lib/enquiry';
 import { imageUrl } from '@/lib/images';
 import Icon from './Icon';
 import QuantityStepper from './QuantityStepper';
-import styles from './BagDrawer.module.css';
+import styles from './QuoteDrawer.module.css';
 
 interface Props {
-  checkoutUrl: string;
-  freeShippingThreshold: number;
+  delivery: { title: string; body: string };
+  warranty: string;
 }
 
-export default function BagDrawer({ checkoutUrl, freeShippingThreshold }: Props) {
-  const open = useStore($bagOpen);
-  const items = useStore($bag);
-  const subtotal = useStore($bagSubtotal);
+export default function QuoteDrawer({ delivery, warranty }: Props) {
+  const open = useStore($quoteOpen);
+  const items = useStore($quote);
   const panelRef = useRef<HTMLDivElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
 
@@ -34,7 +26,7 @@ export default function BagDrawer({ checkoutUrl, freeShippingThreshold }: Props)
     document.body.style.overflow = 'hidden';
     panelRef.current?.focus();
 
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && closeBag();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && closeQuote();
     document.addEventListener('keydown', onKey);
 
     return () => {
@@ -45,62 +37,50 @@ export default function BagDrawer({ checkoutUrl, freeShippingThreshold }: Props)
     };
   }, [open]);
 
-  const remaining = Math.max(0, freeShippingThreshold - subtotal);
-  const progress = Math.min(1, subtotal / freeShippingThreshold);
+  const requestHref = enquiryHref(items.map(({ name, qty, color }) => ({ name, qty, color })));
 
   return (
     <div className={styles.root} data-open={open} aria-hidden={!open}>
-      <div className={styles.scrim} onClick={closeBag} />
+      <div className={styles.scrim} onClick={closeQuote} />
       <div
         ref={panelRef}
         className={styles.panel}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="bag-title"
+        aria-labelledby="quote-title"
         tabIndex={-1}
         inert={!open}
       >
         <header className={styles.header}>
-          <h2 id="bag-title" className={styles.title}>
-            Your bag
+          <h2 id="quote-title" className={styles.title}>
+            Your quote list
           </h2>
-          <button type="button" className={styles.close} onClick={closeBag} aria-label="Close bag">
+          <button type="button" className={styles.close} onClick={closeQuote} aria-label="Close quote list">
             <Icon name="close" size={20} />
           </button>
         </header>
 
         {items.length === 0 ? (
           <div className={styles.empty}>
-            <p className={styles.emptyTitle}>Your bag is empty.</p>
-            <p className={styles.muted}>Find something you'll love using every day.</p>
-            <a className={styles.primary} href="/shop" onClick={closeBag}>
+            <p className={styles.emptyTitle}>Nothing here yet.</p>
+            <p className={styles.muted}>Add the devices and instruments you're interested in and we'll send you a quote.</p>
+            <a className={styles.primary} href="/shop" onClick={closeQuote}>
               Browse the store
             </a>
           </div>
         ) : (
           <>
-            <div className={styles.shipping}>
-              <p className={styles.muted}>
-                {remaining > 0
-                  ? `Add ${formatPrice(remaining)} more for free delivery.`
-                  : 'You’ve unlocked free delivery.'}
-              </p>
-              <div className={styles.meter} role="presentation">
-                <span style={{ transform: `scaleX(${progress})` }} />
-              </div>
-            </div>
-
             <ul className={styles.list} role="list">
               {items.map((item) => (
                 <li key={item.key} className={styles.item}>
-                  <a href={item.href} className={styles.thumb} onClick={closeBag}>
+                  <a href={item.href} className={styles.thumb} onClick={closeQuote}>
                     <img src={imageUrl(item.image, { width: 160, ratio: 1 })} alt="" width={80} height={80} loading="lazy" />
                   </a>
                   <div className={styles.meta}>
-                    <a href={item.href} className={styles.name} onClick={closeBag}>
+                    <a href={item.href} className={styles.name} onClick={closeQuote}>
                       {item.name}
                     </a>
-                    <p className={styles.muted}>{item.color}</p>
+                    {item.color && <p className={styles.muted}>{item.color}</p>}
                     <div className={styles.row}>
                       <QuantityStepper
                         value={item.qty}
@@ -108,25 +88,34 @@ export default function BagDrawer({ checkoutUrl, freeShippingThreshold }: Props)
                         label={`Quantity of ${item.name}`}
                         compact
                       />
-                      <button type="button" className={styles.remove} onClick={() => removeFromBag(item.key)}>
+                      <button type="button" className={styles.remove} onClick={() => removeFromQuote(item.key)}>
                         Remove
                       </button>
                     </div>
                   </div>
-                  <p className={styles.linePrice}>{formatPrice(item.price * item.qty)}</p>
                 </li>
               ))}
             </ul>
 
             <footer className={styles.footer}>
-              <div className={styles.total}>
-                <span>Subtotal</span>
-                <span>{formatPrice(subtotal)}</span>
-              </div>
-              <p className={styles.fine}>Taxes and delivery calculated at checkout.</p>
-              <a className={styles.primary} href={checkoutUrl}>
-                Check out
+              <ul className={styles.assurances} role="list">
+                <li>
+                  <Icon name="truck" size={18} />
+                  <span>
+                    <strong>{delivery.title}.</strong> {delivery.body}
+                  </span>
+                </li>
+                <li>
+                  <Icon name="shield" size={18} />
+                  <span>
+                    <strong>{warranty}</strong> on every product.
+                  </span>
+                </li>
+              </ul>
+              <a className={styles.primary} href={requestHref} target="_blank" rel="noopener noreferrer">
+                Request a quote
               </a>
+              <p className={styles.fine}>Opens {enquiryChannel} with your list filled in. We'll reply with pricing and availability.</p>
             </footer>
           </>
         )}

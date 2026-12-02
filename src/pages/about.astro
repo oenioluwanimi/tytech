@@ -10,6 +10,7 @@ import StatList from '@/components/ui/StatList.astro';
 import EditorialBand from '@/components/sections/EditorialBand.astro';
 import { site } from '@/config/site';
 import { getCategories, getProducts } from '@/lib/catalog';
+import { policy } from '@/lib/policy';
 import { breadcrumbSchema } from '@/lib/schema';
 
 const [categories, products] = await Promise.all([getCategories(), getProducts()]);
@@ -26,14 +27,14 @@ const principles = [
   },
   {
     title: 'Here after you buy.',
-    body: `A ${site.commerce.warrantyYears}-year warranty, ${site.commerce.returnDays}-day returns and people who answer when you need help.`,
+    body: `A ${policy.warrantyPhrase}, ${policy.returnsPhrase}, tracked delivery and people who answer when you need help.`,
   },
 ];
 ---
 
 <BaseLayout
   title="About us"
-  description={`${site.name} is a modern gadgets and precision instruments store. Here's how we choose what we sell and how we look after the people who buy it.`}
+  description={`${site.name} is a premium Nigerian retailer of the latest Apple, Samsung and Google devices, plus keyboards, microphones and drum sets. Here's how we choose what we sell and how we look after the people who buy it.`}
   schema={[breadcrumbSchema([{ name: 'About', href: '/about' }], origin)]}
 >
   <PageIntro
@@ -62,7 +63,7 @@ const principles = [
         items={[
           { value: String(products.length), label: 'Products, each one tested' },
           { value: String(categories.length), label: 'Categories, from audio to instruments' },
-          { value: String(site.commerce.warrantyYears), unit: 'yrs', label: 'Warranty on everything' },
+          { value: String(site.commerce.warrantyYears), unit: site.commerce.warrantyYears === 1 ? 'yr' : 'yrs', label: 'Warranty on everything' },
         ]}
       />
     </Container>

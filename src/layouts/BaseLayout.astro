@@ -7,7 +7,8 @@ import { site } from '@/config/site';
 import Seo, { type SeoProps } from '@/components/seo/Seo.astro';
 import GlobalNav from '@/components/layout/GlobalNav.astro';
 import Footer from '@/components/layout/Footer.astro';
-import BagDrawer from '@/components/islands/BagDrawer';
+import QuoteDrawer from '@/components/islands/QuoteDrawer';
+import { policy } from '@/lib/policy';
 
 type Props = SeoProps;
 
@@ -45,11 +46,7 @@ const seo = Astro.props;
       <slot />
     </main>
     <Footer />
-    <BagDrawer
-      client:idle
-      checkoutUrl={site.commerce.checkoutUrl}
-      freeShippingThreshold={site.commerce.freeShippingThreshold}
-    />
+    <QuoteDrawer client:idle delivery={policy.delivery} warranty={policy.warrantyTitle} />
 
     <script>
       import { initMotion } from '@/scripts/motion';

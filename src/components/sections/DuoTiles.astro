@@ -2,6 +2,7 @@
 /** Two products side by side, each on its own surface (the classic two-up grid). */
 import type { Product } from '@/lib/catalog';
 import { productHref } from '@/lib/catalog';
+import { productLabel } from '@/lib/format';
 import Button from '@/components/ui/Button.astro';
 import Picture from '@/components/ui/Picture.astro';
 
@@ -21,12 +22,12 @@ const surfaces = ['parchment', 'dark'] as const;
       return (
         <article class:list={['duo__tile', `duo__tile--${surface}`]} data-surface={surface === 'dark' ? 'dark' : 'light'}>
           <div class="duo__copy">
-            <p class="label duo__kind" data-reveal>{product.data.kind}</p>
+            <p class="label duo__kind" data-reveal>{productLabel(product.data.kind, product.data.brand)}</p>
             <h2 class="duo__name" data-split>{product.data.name}</h2>
             <p class="duo__tagline" data-reveal data-delay="0.08">{product.data.tagline}</p>
             <div class="duo__actions" data-reveal data-delay="0.14">
               <Button href={href}>Learn more</Button>
-              <Button href={`${href}#buy`} variant="link">Buy</Button>
+              <Button href={`${href}#enquire`} variant="link">Enquire</Button>
             </div>
           </div>
           <Picture

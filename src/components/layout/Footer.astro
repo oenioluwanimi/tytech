@@ -48,6 +48,11 @@ const year = new Date().getFullYear();
         <span aria-hidden="true"> · </span>
         {site.contact.hours}
       </p>
+      <p class="footer__trademarks">
+        Apple, iPhone, iPad, MacBook, AirPods and Apple Watch are trademarks of Apple Inc. Samsung and Galaxy are
+        trademarks of Samsung Electronics Co., Ltd. Google and Pixel are trademarks of Google LLC. Product photos are
+        for illustration.
+      </p>
     </div>
   </Container>
 </footer>
@@ -111,6 +116,12 @@ const year = new Date().getFullYear();
     padding-top: var(--space-lg);
     color: var(--c-ink-48);
     font-size: var(--fs-fine);
+  }
+
+  .footer__trademarks {
+    flex-basis: 100%;
+    max-width: 60rem;
+    line-height: 1.5;
   }
 
   .footer__legal a:hover {

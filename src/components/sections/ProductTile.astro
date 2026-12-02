@@ -1,11 +1,11 @@
 ---
 /**
- * Full-bleed product tile: eyebrow → name → tagline → price → CTAs → photo.
+ * Full-bleed product tile: eyebrow → name → tagline → brand line → CTAs → photo.
  * Used for every hero product on the home page. Surface controls light/dark.
  */
 import type { Product } from '@/lib/catalog';
 import { productHref } from '@/lib/catalog';
-import { formatPrice } from '@/lib/format';
+import { productLabel } from '@/lib/format';
 import Section from '@/components/ui/Section.astro';
 import Container from '@/components/ui/Container.astro';
 import Button from '@/components/ui/Button.astro';
@@ -31,10 +31,10 @@ const href = productHref(product.id);
       {data.badge && <p class="label tile__eyebrow" data-reveal>{data.badge}</p>}
       <h2 class="tile__name" data-split>{data.name}</h2>
       <p class="tile__tagline" data-reveal data-delay="0.08">{data.tagline}</p>
-      <p class="tile__price" data-reveal data-delay="0.12">From {formatPrice(data.price)}</p>
+      <p class="tile__meta" data-reveal data-delay="0.12">{productLabel(data.kind, data.brand)}</p>
       <div class="tile__actions" data-reveal data-delay="0.16">
         <Button href={href}>Learn more</Button>
-        <Button href={`${href}#buy`} variant="secondary">Buy</Button>
+        <Button href={`${href}#enquire`} variant="secondary">Enquire</Button>
       </div>
     </header>
 
@@ -80,7 +80,7 @@ const href = productHref(product.id);
     letter-spacing: var(--tracking-tight);
   }
 
-  .tile__price {
+  .tile__meta {
     color: var(--_muted);
   }
 

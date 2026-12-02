@@ -7,11 +7,9 @@ import SectionHeader from '@/components/ui/SectionHeader.astro';
 import Icon from '@/components/ui/Icon.astro';
 import PromiseList from '@/components/sections/PromiseList.astro';
 import { site } from '@/config/site';
-import { formatPrice } from '@/lib/format';
 import type { IconName } from '@/lib/icons';
+import { policy } from '@/lib/policy';
 import { breadcrumbSchema, faqSchema } from '@/lib/schema';
-
-const { freeShippingThreshold, returnDays, warrantyYears } = site.commerce;
 
 const topics = [
   {
@@ -19,12 +17,14 @@ const topics = [
     title: 'Orders & delivery',
     faqs: [
       {
-        question: 'How much does delivery cost?',
-        answer: `Delivery is free on orders over ${formatPrice(freeShippingThreshold)}. Smaller orders have a flat delivery fee, shown at checkout.`,
+        question: 'How do I place an order?',
+        answer:
+          'Send an enquiry from any product page, or add products to your quote list and request a quote. We’ll confirm availability and pricing, usually the same day, then arrange delivery.',
       },
       {
-        question: 'When will my order arrive?',
-        answer: 'In-stock items ship within 1–2 business days. You’ll get a tracking link by email as soon as your order leaves us.',
+        question: 'How does delivery work?',
+        answer:
+          'Every order is tracked to your doorstep. Once your order is confirmed you’ll receive a tracking link, so you can follow it all the way to your door.',
       },
     ],
   },
@@ -34,7 +34,7 @@ const topics = [
     faqs: [
       {
         question: 'What is your return policy?',
-        answer: `You can return any product within ${returnDays} days of delivery, in its original packaging, for a full refund.`,
+        answer: `You can return any product within ${policy.returnsShort} of delivery, in its original packaging, for a full refund.`,
       },
       {
         question: 'How do I start a return?',
@@ -48,7 +48,7 @@ const topics = [
     faqs: [
       {
         question: 'What does the warranty cover?',
-        answer: `Every product includes a ${warrantyYears}-year warranty against manufacturing defects. We handle the repair or replacement directly.`,
+        answer: `Every product includes a ${policy.warrantyPhrase} against manufacturing defects. We handle the repair or replacement directly.`,
       },
     ],
   },
@@ -65,7 +65,7 @@ const origin = Astro.site ?? Astro.url;
 
 <BaseLayout
   title="Support & help centre"
-  description={`Help with orders, delivery, ${returnDays}-day returns and the ${warrantyYears}-year warranty, or contact the ${site.name} team directly.`}
+  description={`Help with enquiries, tracked delivery, ${policy.returnsPhrase} and the ${policy.warrantyPhrase}, or contact the ${site.name} team directly.`}
   schema={[breadcrumbSchema([{ name: 'Support', href: '/support' }], origin), faqSchema(topics.flatMap((t) => t.faqs))]}
 >
   <PageIntro eyebrow="Support" title="How can we help?" lead="Quick answers to common questions, and real people when you need them." />

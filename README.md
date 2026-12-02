@@ -23,17 +23,17 @@ src/
 ├── data/            products.json, categories.json, the catalogue
 ├── content.config.ts  zod schemas for the catalogue (validated at build)
 ├── lib/             pure helpers: catalog queries, image URLs, JSON-LD builders, icons, formatting
-├── stores/          bag.ts, cart state shared between React islands (nanostores, persisted)
+├── stores/          quote.ts, quote-list state shared between React islands (nanostores, persisted)
 ├── scripts/         motion.ts (Lenis + GSAP system), signal-field.ts (Three.js hero)
 ├── styles/          tokens.css (design tokens), global.css (reset + motion guards)
 ├── layouts/         BaseLayout.astro, the single page shell
 ├── components/
-│   ├── ui/          primitives: Button, Section, Container, SectionHeader, Picture, Price, Icon, Logo, Carousel, StatList
+│   ├── ui/          primitives: Button, Section, Container, SectionHeader, Picture, Icon, Logo, Carousel, StatList
 │   ├── layout/      GlobalNav, SubNav, ShopSubNav, Breadcrumbs, Footer
 │   ├── seo/         Seo.astro: meta, Open Graph, Twitter, canonical, JSON-LD
 │   ├── sections/    page-level compositions: SignalHero, ProductTile, DuoTiles, CategoryRail, EditorialBand, PromiseList, PageIntro, NewsletterForm
 │   ├── product/     ProductCard, ProductGrid, Highlights, SpecSheet
-│   └── islands/     React: BagButton, BagDrawer, ProductConfigurator, QuantityStepper
+│   └── islands/     React: QuoteButton, QuoteDrawer, EnquiryPanel, QuantityStepper
 └── pages/           routes: /, /shop, /shop/[category], /products/[slug], /about, /support, 404, robots.txt
 ```
 
@@ -42,8 +42,8 @@ src/
 - **Tokens, not values.** Colours, type scale, spacing, radii and easing live in `styles/tokens.css`. Components reference variables only.
 - **Surfaces carry context.** `<Section surface="dark">` sets `data-surface`, and buttons, links and carousels adapt automatically. Don't pass "onDark" props.
 - **Motion is declarative.** Add `data-reveal`, `data-reveal-group`, `data-split`, `data-zoom`, `data-parallax` or `data-count` to markup. `scripts/motion.ts` handles everything else, including reduced motion and a no-JS fallback.
-- **One source per fact.** Delivery threshold, return window and warranty come from `site.commerce`, so the promises strip, the FAQ answers and the FAQ schema can never disagree.
-- **Islands only where state lives.** The bag and the configurator are React. Everything else ships as zero-JS HTML.
+- **One source per fact.** Delivery, return window and warranty come from `site.commerce` (via `lib/policy.ts`), so the promises strip, the FAQ answers and the FAQ schema can never disagree.
+- **Islands only where state lives.** The quote list and the enquiry panel are React. Everything else ships as zero-JS HTML.
 
 ## Adding a product
 
@@ -60,6 +60,6 @@ Add an entry to `src/data/products.json`. The schema in `content.config.ts` vali
 
 ## Before launch
 
-- Replace the placeholder catalogue, prices and photography with real inventory.
-- Set `site.contact`, `site.social`, `site.commerce.checkoutUrl` (Shopify, Paystack, Stripe…) and `site.forms.newsletter`.
+- Replace the representative photography with official product renders, and set the real phone and WhatsApp numbers.
+- Set `site.contact`, `site.social`, `site.contact.whatsapp` (enquiries open WhatsApp when set, email otherwise) and `site.forms.newsletter`.
 - Set `SITE_URL`.

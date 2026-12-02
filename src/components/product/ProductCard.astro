@@ -1,9 +1,10 @@
 ---
-/** Store card: photo, badge, name, one-line summary, price. The whole card is one link. */
+/** Store card: photo, badge, brand, name, one-line summary, enquiry cue. The whole card is one link. */
 import type { Product } from '@/lib/catalog';
 import { productHref } from '@/lib/catalog';
+import { productLabel } from '@/lib/format';
 import Picture from '@/components/ui/Picture.astro';
-import Price from '@/components/ui/Price.astro';
+import Icon from '@/components/ui/Icon.astro';
 
 interface Props {
   product: Product;
@@ -29,16 +30,20 @@ const { data } = product;
     </div>
 
     <div class="card__body">
-      <p class="card__kind">{data.kind}</p>
+      <p class="card__kind">{productLabel(data.kind, data.brand)}</p>
       <Heading class="card__name">{data.name}</Heading>
       <p class="card__summary">{data.summary}</p>
     </div>
 
     <div class="card__foot">
-      <Price amount={data.price} compareAt={data.compareAtPrice} />
-      <ul class="card__colors" role="list" aria-label={`${data.colors.length} colours`}>
-        {data.colors.map((c) => <li style={{ background: c.hex }} title={c.name} />)}
-      </ul>
+      <span class="card__cta">Enquire <Icon name="chevron-right" size={14} /></span>
+      {
+        data.colors.length > 0 && (
+          <ul class="card__colors" role="list" aria-label={`${data.colors.length} finishes`}>
+            {data.colors.map((c) => <li style={{ background: c.hex }} title={c.name} />)}
+          </ul>
+        )
+      }
     </div>
   </a>
 </article>
@@ -124,6 +129,22 @@ const { data } = product;
     justify-content: space-between;
     padding-inline: var(--space-2xs);
     font-weight: 600;
+  }
+
+  .card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15em;
+    color: var(--c-action);
+    font-size: var(--fs-caption);
+  }
+
+  .card__cta :global(svg) {
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .card__link:hover .card__cta :global(svg) {
+    transform: translateX(3px);
   }
 
   .card__colors {

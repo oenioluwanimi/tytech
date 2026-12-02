@@ -12,42 +12,46 @@ import EditorialBand from '@/components/sections/EditorialBand.astro';
 import PromiseList from '@/components/sections/PromiseList.astro';
 import ProductGrid from '@/components/product/ProductGrid.astro';
 import { site } from '@/config/site';
-import { getCategories, getProduct, getProducts, productHref } from '@/lib/catalog';
+import { getCategories, getProduct, productHref } from '@/lib/catalog';
+import { productLabel } from '@/lib/format';
+import { policy } from '@/lib/policy';
 import { itemListSchema } from '@/lib/schema';
 
-const [aero, pulse, arc, skyline, stageKeys, categories] = await Promise.all([
-  getProduct('aero-14'),
-  getProduct('pulse-studio'),
-  getProduct('arc-watch'),
-  getProduct('skyline-mini'),
-  getProduct('stage-keys-61'),
+const [iphone, galaxy, macbook, pixel, piano, categories] = await Promise.all([
+  getProduct('iphone-18-pro'),
+  getProduct('galaxy-s26-ultra'),
+  getProduct('macbook-air-m5'),
+  getProduct('pixel-11-pro-xl'),
+  getProduct('digital-piano-88'),
   getCategories(),
 ]);
 
-const showcased = new Set([aero, pulse, arc, skyline, stageKeys].map((p) => p.id));
-const newArrivals = (await getProducts((p) => !showcased.has(p.id))).slice(0, 4);
+// Hand-picked so the grid spans every brand and category, not just the newest phones.
+const newArrivals = await Promise.all(
+  ['airpods-pro-3', 'apple-watch-ultra-4', 'galaxy-z-flip8', 'studio-condenser-mic'].map(getProduct),
+);
 const origin = Astro.site ?? Astro.url;
 ---
 
 <BaseLayout
   description={site.description}
-  schema={[itemListSchema([aero, pulse, arc, skyline, ...newArrivals], origin, 'Featured at TY Tech')]}
+  schema={[itemListSchema([iphone, galaxy, macbook, pixel, ...newArrivals], origin, 'Featured at TY Tech')]}
 >
   <SignalHero
-    kicker={['TY Tech / Store', 'Gadgets · Instruments']}
+    kicker={['TY Tech / Store', 'Devices · Instruments']}
     title={['Built for', 'what’s next.']}
-    lead="Modern gadgets and precision instruments, chosen for design, durability and the small moments of delight in between."
+    lead="The latest from Apple, Samsung and Google, alongside keyboards, microphones and drum kits, chosen by people who use them every day."
     meta={[
-      { label: 'Categories', value: String(categories.length) },
-      { label: 'Warranty', value: `${site.commerce.warrantyYears} years` },
-      { label: 'Returns', value: `${site.commerce.returnDays} days` },
+      { label: 'Brands', value: 'Apple · Samsung · Google' },
+      { label: 'Warranty', value: policy.warrantyShort },
+      { label: 'Delivery', value: 'Tracked' },
     ]}
     feature={{
       eyebrow: 'Just landed',
-      name: aero.data.name,
-      price: aero.data.price,
-      href: productHref(aero.id),
-      image: aero.data.image,
+      name: iphone.data.name,
+      meta: productLabel(iphone.data.kind, iphone.data.brand),
+      href: productHref(iphone.id),
+      image: iphone.data.image,
     }}
   >
     <Button href="/shop" size="lg">Shop the store</Button>
@@ -55,10 +59,10 @@ const origin = Astro.site ?? Astro.url;
   </SignalHero>
 
   <div id="featured">
-    <ProductTile product={aero} surface="canvas" />
+    <ProductTile product={iphone} surface="canvas" />
   </div>
-  <ProductTile product={pulse} surface="dark" imageIndex={0} />
-  <DuoTiles products={[arc, skyline]} />
+  <ProductTile product={galaxy} surface="dark" />
+  <DuoTiles products={[macbook, pixel]} />
 
   <Section surface="parchment" class="home-categories">
     <Container>
@@ -85,11 +89,11 @@ const origin = Astro.site ?? Astro.url;
   <EditorialBand
     eyebrow="Instruments"
     title="For the moment it finally clicks."
-    lead="Controllers, keyboards and maker kits for people who'd rather build the thing than just buy it."
-    image={stageKeys.data.gallery[1] ?? stageKeys.data.image}
+    lead="Weighted-key pianos, studio microphones and full drum kits for rehearsal rooms, churches and home studios."
+    image={piano.data.gallery[0] ?? piano.data.image}
   >
     <Button href="/shop/instruments">Explore instruments</Button>
-    <Button href={productHref(stageKeys.id)} variant="link">Meet {stageKeys.data.name}</Button>
+    <Button href={productHref(piano.id)} variant="link">Meet {piano.data.name}</Button>
   </EditorialBand>
 
   <Section surface="parchment">

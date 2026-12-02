@@ -6,12 +6,11 @@
 import Container from '@/components/ui/Container.astro';
 import Icon from '@/components/ui/Icon.astro';
 import Picture from '@/components/ui/Picture.astro';
-import { formatPrice } from '@/lib/format';
 
 interface Feature {
   eyebrow: string;
   name: string;
-  price: number;
+  meta: string;
   href: string;
   image: { src: string; alt: string };
 }
@@ -69,7 +68,7 @@ const { kicker, title, lead, meta, feature } = Astro.props;
             <span class="hero__feature-copy">
               <span class="label hero__feature-eyebrow">{feature.eyebrow}</span>
               <span class="hero__feature-name">{feature.name}</span>
-              <span class="hero__feature-price">From {formatPrice(feature.price)}</span>
+              <span class="hero__feature-price">{feature.meta}</span>
             </span>
             <Icon name="arrow-up-right" size={18} class="hero__feature-arrow" />
           </span>
