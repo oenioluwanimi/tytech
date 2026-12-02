@@ -1,0 +1,120 @@
+---
+/**
+ * TY Tech logo, drawn in SVG from the brand mark: a tilted "T" built from
+ * circuit traces, clipped to a circle, with the magenta → amber gradient.
+ * `tone="dark"` switches "TY" to white for use on dark surfaces.
+ */
+interface Props {
+  variant?: 'full' | 'mark';
+  tone?: 'light' | 'dark';
+  size?: number;
+  class?: string;
+}
+
+const { variant = 'full', tone = 'light', size = 28, class: className } = Astro.props;
+const uid = `ty-${Math.random().toString(36).slice(2, 8)}`;
+
+const traces = [
+  'M10 24 H70', // upper rails
+  'M22 14 H58',
+  'M4 44 H38 V104', // left nested L's
+  'M6 54 H30 V104',
+  'M10 64 H22 V104',
+  'M62 104 V44 H90', // right nested L's
+  'M70 104 V54 H88',
+  'M78 104 V64 H84',
+];
+
+const nodes: Array<[number, number]> = [
+  [73, 24],
+  [61, 14],
+  [2, 44],
+  [3.5, 54],
+  [7.5, 64],
+  [93, 44],
+  [91, 54],
+  [87, 64],
+];
+---
+
+<span class:list={['logo', `logo--${tone}`, className]} style={{ '--logo-size': `${size}px` }}>
+  <svg class="logo__mark" viewBox="0 0 100 100" width={size} height={size} aria-hidden="true">
+    <defs>
+      <linearGradient id={`${uid}-g`} x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#a62a6e"></stop>
+        <stop offset="0.55" stop-color="#d2475c"></stop>
+        <stop offset="1" stop-color="#ef9a3a"></stop>
+      </linearGradient>
+      <clipPath id={`${uid}-c`}>
+        <circle cx="50" cy="52" r="47"></circle>
+      </clipPath>
+    </defs>
+    <g clip-path={`url(#${uid}-c)`}>
+      <g
+        transform="rotate(-24 50 50)"
+        stroke={`url(#${uid}-g)`}
+        fill="none"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M14 34 H86" stroke-width="7"></path>
+        <path d="M50 34 V110" stroke-width="7"></path>
+        {traces.map((d) => <path d={d} stroke-width="2.4" />)}
+        {nodes.map(([cx, cy]) => <circle class="logo__node" cx={cx} cy={cy} r="2.6" stroke-width="2" />)}
+      </g>
+    </g>
+  </svg>
+  {
+    variant === 'full' && (
+      <span class="logo__word" aria-hidden="true">
+        <span class="logo__ty">TY</span>
+        <span class="logo__tech">Tech</span>
+      </span>
+    )
+  }
+  <span class="sr-only">TY Tech</span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--logo-size) * 0.28);
+    --logo-node: var(--c-canvas);
+  }
+
+  .logo__node {
+    fill: var(--logo-node);
+  }
+
+  .logo__word {
+    display: inline-flex;
+    font-size: calc(var(--logo-size) * 0.78);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .logo__ty {
+    color: var(--brand-violet);
+    font-weight: 700;
+  }
+
+  .logo__tech {
+    color: var(--brand-gold);
+    font-weight: 400;
+  }
+
+  .logo--dark,
+  :global([data-tone='dark']) .logo {
+    --logo-node: var(--c-tile-1);
+  }
+
+  .logo--dark .logo__ty,
+  :global([data-tone='dark']) .logo__ty {
+    color: var(--c-on-dark);
+  }
+
+  .logo__ty {
+    transition: color var(--dur-base) ease;
+  }
+</style>

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "computing",
+    "name": "Computing",
+    "headline": "Work that flows.",
+    "description": "Laptops, tablets and keyboards tuned for long days and late ideas: thin, quiet and properly fast.",
+    "order": 1,
+    "image": { "src": "1593642632559-0c6d3fc62b89", "alt": "A minimal desk with a laptop and monitor in soft daylight" }
+  },
+  {
+    "id": "audio",
+    "name": "Audio",
+    "headline": "Hear every layer.",
+    "description": "Headphones, earbuds and studio monitors with honest, detailed sound and comfort that lasts all day.",
+    "order": 2,
+    "image": { "src": "1484704849700-f032a568e944", "alt": "Silver and tan on-ear headphones resting on a warm surface" }
+  },
+  {
+    "id": "wearables",
+    "name": "Wearables",
+    "headline": "Quietly brilliant.",
+    "description": "Watches and everyday-carry tech that keep you informed without getting in the way.",
+    "order": 3,
+    "image": { "src": "1498049794561-7780e7231661", "alt": "A flat lay of a smartwatch, headphones and a phone on a white desk" }
+  },
+  {
+    "id": "imaging",
+    "name": "Imaging",
+    "headline": "See it. Keep it.",
+    "description": "Mirrorless cameras and compact drones for photographers who travel light and shoot often.",
+    "order": 4,
+    "image": { "src": "1473968512647-3e447244af8f", "alt": "A white camera drone hovering above a pine forest" }
+  },
+  {
+    "id": "instruments",
+    "name": "Instruments",
+    "headline": "Tools for makers.",
+    "description": "Keyboards, controllers and electronics kits for musicians, engineers and the endlessly curious.",
+    "order": 5,
+    "image": { "src": "1598488035139-bdbb2231ce04", "alt": "A home music studio with guitars on the wall and a lit mixing desk" }
+  }
+]

@@ -1,0 +1,70 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ShopSubNav from '@/components/layout/ShopSubNav.astro';
+import PageIntro from '@/components/sections/PageIntro.astro';
+import Section from '@/components/ui/Section.astro';
+import Container from '@/components/ui/Container.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import ProductGrid from '@/components/product/ProductGrid.astro';
+import CategoryRail from '@/components/sections/CategoryRail.astro';
+import { categoryHref, getCategories, getProductsByCategory, type Category } from '@/lib/catalog';
+import { imageUrl } from '@/lib/images';
+import { breadcrumbSchema, itemListSchema } from '@/lib/schema';
+
+export const getStaticPaths = (async () => {
+  const categories = await getCategories();
+  return categories.map((category) => ({ params: { category: category.id }, props: { category } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  category: Category;
+}
+
+const { category } = Astro.props;
+const [products, categories] = await Promise.all([getProductsByCategory(category.id), getCategories()]);
+const others = categories.filter((c) => c.id !== category.id);
+
+const origin = Astro.site ?? Astro.url;
+const crumbs = [
+  { name: 'Shop', href: '/shop' },
+  { name: category.data.name, href: categoryHref(category.id) },
+];
+---
+
+<BaseLayout
+  title={`${category.data.name}: ${category.data.headline}`}
+  description={category.data.description}
+  image={imageUrl(category.data.image.src, { width: 1200, ratio: 1200 / 630 })}
+  imageAlt={category.data.image.alt}
+  schema={[breadcrumbSchema(crumbs, origin), itemListSchema(products, origin, category.data.name)]}
+>
+  <ShopSubNav slot="subnav" />
+
+  <PageIntro
+    crumbs={crumbs}
+    eyebrow={`${products.length} ${products.length === 1 ? 'product' : 'products'}`}
+    title={category.data.headline}
+    lead={category.data.description}
+  />
+
+  <Section surface="parchment" spacing="compact">
+    <Container>
+      <h2 class="sr-only">{category.data.name} products</h2>
+      <ProductGrid products={products} columns={products.length % 3 === 0 ? 3 : 4} />
+    </Container>
+  </Section>
+
+  <Section surface="canvas">
+    <Container>
+      <SectionHeader eyebrow="Keep exploring" title="More from the store." size="md" align="start" class="more-heading" />
+    </Container>
+    <CategoryRail categories={others} />
+  </Section>
+</BaseLayout>
+
+<style>
+  :global(.more-heading) {
+    margin-bottom: var(--space-2xl);
+  }
+</style>

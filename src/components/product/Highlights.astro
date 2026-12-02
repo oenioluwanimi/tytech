@@ -1,0 +1,81 @@
+---
+/**
+ * "Get the highlights" rail. Text cards interleave with gallery photos, so
+ * products with few images still read as an editorial sequence.
+ */
+import Carousel from '@/components/ui/Carousel.astro';
+import Picture from '@/components/ui/Picture.astro';
+
+interface Props {
+  name: string;
+  highlights: { title: string; body: string }[];
+  gallery: { src: string; alt: string }[];
+}
+
+const { name, highlights, gallery } = Astro.props;
+
+type Slide = { kind: 'text'; title: string; body: string; index: number } | { kind: 'image'; src: string; alt: string };
+
+const slides: Slide[] = [];
+highlights.forEach((h, i) => {
+  slides.push({ kind: 'text', ...h, index: i + 1 });
+  const photo = gallery[i];
+  if (photo) slides.push({ kind: 'image', ...photo });
+});
+---
+
+<Carousel label={`${name} highlights`} slide="min(82vw, 24rem)">
+  {
+    slides.map((slide) =>
+      slide.kind === 'text' ? (
+        <li class="hl hl--text" data-reveal>
+          <span class="label hl__index">{String(slide.index).padStart(2, '0')}</span>
+          <h3 class="hl__title">{slide.title}</h3>
+          <p class="hl__body">{slide.body}</p>
+        </li>
+      ) : (
+        <li class="hl hl--image" data-reveal>
+          <Picture src={slide.src} alt={slide.alt} ratio={4 / 5} radius="xl" sizes="(min-width: 640px) 384px, 82vw" widths={[480, 768]} />
+        </li>
+      ),
+    )
+  }
+</Carousel>
+
+<style>
+  .hl {
+    height: 100%;
+  }
+
+  .hl--text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    min-height: 30rem;
+    padding: var(--space-xl);
+    border-radius: var(--radius-xl);
+    background: var(--c-tile-1);
+    color: var(--c-on-dark);
+  }
+
+  .hl__index {
+    color: var(--brand-amber);
+  }
+
+  .hl__title {
+    margin-top: auto;
+    font-size: var(--fs-display-md);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .hl__body {
+    color: var(--c-on-dark-muted);
+  }
+
+  .hl--image :global(.picture) {
+    height: 100%;
+    min-height: 30rem;
+    aspect-ratio: auto !important;
+  }
+</style>

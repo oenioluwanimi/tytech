@@ -1,0 +1,103 @@
+---
+/**
+ * Eyebrow → heading → lead → actions. The opening stack for every section, so
+ * typographic hierarchy stays identical across the site.
+ */
+type Level = 'h1' | 'h2' | 'h3';
+type Size = 'xl' | 'lg' | 'md';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  as?: Level;
+  size?: Size;
+  align?: 'start' | 'center';
+  split?: boolean;
+  class?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  lead,
+  as: Heading = 'h2',
+  size = 'lg',
+  align = 'center',
+  split = true,
+  class: className,
+} = Astro.props;
+
+const hasActions = Astro.slots.has('default');
+---
+
+<header class:list={['section-header', `section-header--${align}`, className]}>
+  {eyebrow && <p class="label section-header__eyebrow" data-reveal>{eyebrow}</p>}
+  <Heading class:list={['section-header__title', `section-header__title--${size}`]} data-split={split ? '' : undefined}>
+    {title}
+  </Heading>
+  {lead && <p class="section-header__lead" data-reveal data-delay="0.1">{lead}</p>}
+  {
+    hasActions && (
+      <div class="section-header__actions" data-reveal data-delay="0.18">
+        <slot />
+      </div>
+    )
+  }
+</header>
+
+<style>
+  .section-header {
+    display: grid;
+    gap: var(--space-md);
+    max-width: 52rem;
+  }
+
+  .section-header--center {
+    margin-inline: auto;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .section-header__eyebrow {
+    color: var(--_muted, var(--c-ink-56));
+  }
+
+  .section-header__title {
+    line-height: var(--lh-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .section-header__title--xl {
+    font-size: var(--fs-display-xl);
+  }
+
+  .section-header__title--lg {
+    font-size: var(--fs-display-lg);
+  }
+
+  .section-header__title--md {
+    font-size: var(--fs-display-md);
+    line-height: var(--lh-tight);
+  }
+
+  .section-header__lead {
+    max-width: 38rem;
+    color: var(--_muted, var(--c-ink-56));
+    font-size: var(--fs-lead);
+    line-height: 1.3;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .section-header__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md) var(--space-lg);
+    margin-top: var(--space-xs);
+  }
+
+  .section-header--center .section-header__actions {
+    justify-content: center;
+  }
+</style>

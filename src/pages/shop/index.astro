@@ -1,0 +1,74 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ShopSubNav from '@/components/layout/ShopSubNav.astro';
+import PageIntro from '@/components/sections/PageIntro.astro';
+import Section from '@/components/ui/Section.astro';
+import Container from '@/components/ui/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import ProductGrid from '@/components/product/ProductGrid.astro';
+import { categoryHref, getCategories, getProducts } from '@/lib/catalog';
+import { breadcrumbSchema, itemListSchema } from '@/lib/schema';
+
+const [categories, products] = await Promise.all([getCategories(), getProducts()]);
+const groups = categories
+  .map((category) => ({ category, products: products.filter((p) => p.data.category.id === category.id) }))
+  .filter((g) => g.products.length > 0);
+
+const origin = Astro.site ?? Astro.url;
+const crumbs = [{ name: 'Shop', href: '/shop' }];
+---
+
+<BaseLayout
+  title="Shop all gadgets & instruments"
+  description="Browse every TY Tech product: laptops, tablets, keyboards, headphones, smartwatches, cameras, drones and creative instruments, with free delivery and a 2-year warranty."
+  schema={[breadcrumbSchema(crumbs, origin), itemListSchema(products, origin, 'All products')]}
+>
+  <ShopSubNav slot="subnav" />
+
+  <PageIntro
+    eyebrow={`${products.length} products · ${categories.length} categories`}
+    title="The store."
+    lead="The best way to buy the gear you love, picked by people who use it every day."
+  />
+
+  {
+    groups.map(({ category, products }, i) => (
+      <Section surface={i % 2 === 0 ? 'parchment' : 'canvas'} spacing="compact" id={category.id}>
+        <Container>
+          <header class="group-head">
+            <div>
+              <h2 class="group-head__title" data-split>
+                {category.data.name}. <span>{category.data.headline}</span>
+              </h2>
+            </div>
+            <Button href={categoryHref(category.id)} variant="link">
+              Shop {category.data.name.toLowerCase()}
+            </Button>
+          </header>
+          <ProductGrid products={products} />
+        </Container>
+      </Section>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  .group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-md) var(--space-xl);
+    margin-bottom: var(--space-xl);
+  }
+
+  .group-head__title {
+    font-size: var(--fs-display-md);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .group-head__title span {
+    color: var(--c-ink-48);
+  }
+</style>

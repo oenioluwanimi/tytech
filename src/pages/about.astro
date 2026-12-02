@@ -1,0 +1,139 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageIntro from '@/components/sections/PageIntro.astro';
+import Section from '@/components/ui/Section.astro';
+import Container from '@/components/ui/Container.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Picture from '@/components/ui/Picture.astro';
+import Button from '@/components/ui/Button.astro';
+import StatList from '@/components/ui/StatList.astro';
+import EditorialBand from '@/components/sections/EditorialBand.astro';
+import { site } from '@/config/site';
+import { getCategories, getProducts } from '@/lib/catalog';
+import { breadcrumbSchema } from '@/lib/schema';
+
+const [categories, products] = await Promise.all([getCategories(), getProducts()]);
+const origin = Astro.site ?? Astro.url;
+
+const principles = [
+  {
+    title: 'Chosen, not stocked.',
+    body: 'Every product earns its place. We live with it, test it and compare it before it ever reaches a shelf.',
+  },
+  {
+    title: 'Honest specs.',
+    body: 'Clear numbers and plain language. If something isn’t right for you, we’ll tell you.',
+  },
+  {
+    title: 'Here after you buy.',
+    body: `A ${site.commerce.warrantyYears}-year warranty, ${site.commerce.returnDays}-day returns and people who answer when you need help.`,
+  },
+];
+---
+
+<BaseLayout
+  title="About us"
+  description={`${site.name} is a modern gadgets and precision instruments store. Here's how we choose what we sell and how we look after the people who buy it.`}
+  schema={[breadcrumbSchema([{ name: 'About', href: '/about' }], origin)]}
+>
+  <PageIntro
+    eyebrow="About TY Tech"
+    title="Technology, thoughtfully chosen."
+    lead="We started TY Tech for people who care how their tools look, feel and last, as much as what they can do."
+  />
+
+  <Section surface="canvas" spacing="flush">
+    <Container>
+      <Picture
+        src="1519389950473-47ba0277781c"
+        alt="A team collaborating around a table with laptops and notebooks"
+        ratio={21 / 9}
+        radius="xl"
+        sizes="(min-width: 1440px) 1344px, 94vw"
+        priority
+        zoom
+      />
+    </Container>
+  </Section>
+
+  <Section surface="canvas">
+    <Container>
+      <StatList
+        items={[
+          { value: String(products.length), label: 'Products, each one tested' },
+          { value: String(categories.length), label: 'Categories, from audio to instruments' },
+          { value: String(site.commerce.warrantyYears), unit: 'yrs', label: 'Warranty on everything' },
+        ]}
+      />
+    </Container>
+  </Section>
+
+  <Section surface="parchment">
+    <Container>
+      <SectionHeader eyebrow="What we believe" title="Three promises, kept." align="start" class="about-heading" />
+      <ol class="principles" role="list" data-reveal-group>
+        {
+          principles.map((p, i) => (
+            <li class="principle">
+              <span class="label principle__index">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="principle__title">{p.title}</h3>
+              <p class="principle__body">{p.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </Container>
+  </Section>
+
+  <EditorialBand
+    eyebrow="Visit the store"
+    title="Find the tool that fits."
+    lead="Browse the full collection, or tell us what you're working on and we'll help you choose."
+    image={{ src: '1498049794561-7780e7231661', alt: 'Smartwatch, headphones and phone laid out on a white desk' }}
+  >
+    <Button href="/shop">Shop the store</Button>
+    <Button href="/support#contact" variant="link">Talk to an expert</Button>
+  </EditorialBand>
+</BaseLayout>
+
+<style>
+  :global(.about-heading) {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+  }
+
+  .principle {
+    display: grid;
+    align-content: start;
+    gap: var(--space-sm);
+    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+    background: var(--c-canvas);
+  }
+
+  .principle__index {
+    color: var(--brand-coral);
+  }
+
+  .principle__title {
+    margin-top: var(--space-xl);
+    font-size: var(--fs-display-md);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .principle__body {
+    color: var(--c-ink-56);
+  }
+
+  @media (max-width: 833px) {
+    .principles {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

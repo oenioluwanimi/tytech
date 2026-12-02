@@ -1,0 +1,116 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import Container from '@/components/ui/Container.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Button from '@/components/ui/Button.astro';
+import SignalHero from '@/components/sections/SignalHero.astro';
+import ProductTile from '@/components/sections/ProductTile.astro';
+import DuoTiles from '@/components/sections/DuoTiles.astro';
+import CategoryRail from '@/components/sections/CategoryRail.astro';
+import EditorialBand from '@/components/sections/EditorialBand.astro';
+import PromiseList from '@/components/sections/PromiseList.astro';
+import ProductGrid from '@/components/product/ProductGrid.astro';
+import { site } from '@/config/site';
+import { getCategories, getProduct, getProducts, productHref } from '@/lib/catalog';
+import { itemListSchema } from '@/lib/schema';
+
+const [aero, pulse, arc, skyline, stageKeys, categories] = await Promise.all([
+  getProduct('aero-14'),
+  getProduct('pulse-studio'),
+  getProduct('arc-watch'),
+  getProduct('skyline-mini'),
+  getProduct('stage-keys-61'),
+  getCategories(),
+]);
+
+const showcased = new Set([aero, pulse, arc, skyline, stageKeys].map((p) => p.id));
+const newArrivals = (await getProducts((p) => !showcased.has(p.id))).slice(0, 4);
+const origin = Astro.site ?? Astro.url;
+---
+
+<BaseLayout
+  description={site.description}
+  schema={[itemListSchema([aero, pulse, arc, skyline, ...newArrivals], origin, 'Featured at TY Tech')]}
+>
+  <SignalHero
+    kicker={['TY Tech / Store', 'Gadgets · Instruments']}
+    title={['Built for', 'what’s next.']}
+    lead="Modern gadgets and precision instruments, chosen for design, durability and the small moments of delight in between."
+    meta={[
+      { label: 'Categories', value: String(categories.length) },
+      { label: 'Warranty', value: `${site.commerce.warrantyYears} years` },
+      { label: 'Returns', value: `${site.commerce.returnDays} days` },
+    ]}
+    feature={{
+      eyebrow: 'Just landed',
+      name: aero.data.name,
+      price: aero.data.price,
+      href: productHref(aero.id),
+      image: aero.data.image,
+    }}
+  >
+    <Button href="/shop" size="lg">Shop the store</Button>
+    <Button href="#featured" variant="link">See what’s new</Button>
+  </SignalHero>
+
+  <div id="featured">
+    <ProductTile product={aero} surface="canvas" />
+  </div>
+  <ProductTile product={pulse} surface="dark" imageIndex={0} />
+  <DuoTiles products={[arc, skyline]} />
+
+  <Section surface="parchment" class="home-categories">
+    <Container>
+      <SectionHeader
+        eyebrow="Shop by category"
+        title="Everything you reach for, in one place."
+        align="start"
+      />
+    </Container>
+    <div class="home-categories__rail">
+      <CategoryRail categories={categories} />
+    </div>
+  </Section>
+
+  <Section surface="canvas">
+    <Container>
+      <SectionHeader eyebrow="New and noteworthy" title="Fresh on the shelves." align="start" class="home-heading">
+        <Button href="/shop" variant="link">Shop all products</Button>
+      </SectionHeader>
+      <ProductGrid products={newArrivals} />
+    </Container>
+  </Section>
+
+  <EditorialBand
+    eyebrow="Instruments"
+    title="For the moment it finally clicks."
+    lead="Controllers, keyboards and maker kits for people who'd rather build the thing than just buy it."
+    image={stageKeys.data.gallery[1] ?? stageKeys.data.image}
+  >
+    <Button href="/shop/instruments">Explore instruments</Button>
+    <Button href={productHref(stageKeys.id)} variant="link">Meet {stageKeys.data.name}</Button>
+  </EditorialBand>
+
+  <Section surface="parchment">
+    <Container>
+      <SectionHeader
+        eyebrow="The TY Tech promise"
+        title="Buying tech should feel this easy."
+        align="start"
+        class="home-heading"
+      />
+      <PromiseList />
+    </Container>
+  </Section>
+</BaseLayout>
+
+<style>
+  .home-categories__rail {
+    margin-top: var(--space-2xl);
+  }
+
+  :global(.home-heading) {
+    margin-bottom: var(--space-2xl);
+  }
+</style>

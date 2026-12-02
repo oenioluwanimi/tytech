@@ -1,0 +1,14 @@
+---
+import SubNav from './SubNav.astro';
+import { categoryHref, getCategories } from '@/lib/catalog';
+import { cleanPath } from '@/lib/url';
+
+const categories = await getCategories();
+const links = [
+  { label: 'All', href: '/shop' },
+  ...categories.map((c) => ({ label: c.data.name, href: categoryHref(c.id) })),
+];
+const current = cleanPath(Astro.url.pathname);
+---
+
+<SubNav title="Shop" titleHref="/shop" links={links} current={current} />

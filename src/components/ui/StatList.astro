@@ -1,0 +1,103 @@
+---
+/**
+ * Big-number facts with hairline dividers. Purely numeric values count up on
+ * scroll; anything else ("4K", "2×50") renders as is.
+ */
+export interface Stat {
+  value: string;
+  unit?: string;
+  label: string;
+}
+
+interface Props {
+  items: Stat[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+const numeric = /^\d+(\.\d+)?$/;
+---
+
+<dl class:list={['stats', className]} data-reveal-group style={{ '--_count': items.length }}>
+  {
+    items.map((item) => {
+      const isNumber = numeric.test(item.value);
+      const decimals = item.value.split('.')[1]?.length ?? 0;
+      return (
+        <div class="stats__item">
+          <dt class="stats__label">{item.label}</dt>
+          <dd class="stats__value">
+            <span data-count={isNumber ? item.value : undefined} data-decimals={decimals || undefined}>
+              {item.value}
+            </span>
+            {item.unit && <span class="stats__unit">{item.unit}</span>}
+          </dd>
+        </div>
+      );
+    })
+  }
+</dl>
+
+<style>
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(var(--_count), minmax(0, 1fr));
+  }
+
+  .stats__item {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-xs);
+    padding: var(--space-lg) var(--space-xl);
+    border-left: 1px solid var(--c-hairline);
+  }
+
+  .stats__item:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  :global([data-surface='dark']) .stats__item {
+    border-color: var(--c-hairline-dark);
+  }
+
+  .stats__value {
+    font-size: var(--fs-display-lg);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: var(--tracking-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stats__unit {
+    margin-left: 0.12em;
+    font-size: 0.5em;
+    letter-spacing: var(--tracking-tight);
+    color: var(--_muted);
+  }
+
+  .stats__label {
+    color: var(--_muted);
+    font-size: var(--fs-caption);
+  }
+
+  @media (max-width: 734px) {
+    .stats {
+      grid-template-columns: 1fr;
+    }
+
+    .stats__item {
+      padding-inline: 0;
+      border-left: 0;
+      border-top: 1px solid var(--c-hairline);
+    }
+
+    .stats__item:first-child {
+      border-top: 0;
+    }
+
+    :global([data-surface='dark']) .stats__item {
+      border-color: var(--c-hairline-dark);
+    }
+  }
+</style>

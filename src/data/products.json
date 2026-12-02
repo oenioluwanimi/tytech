@@ -1,0 +1,440 @@
+[
+  {
+    "id": "aero-14",
+    "name": "Aero 14",
+    "kind": "Laptop",
+    "category": "computing",
+    "sku": "TY-CMP-AERO14",
+    "tagline": "Featherlight. Fiercely fast.",
+    "summary": "A 1.2 kg laptop with an all-day battery and a 2.8K display that makes everything look sharper.",
+    "description": "Aero 14 puts a 2.8K 120Hz display, a silent fanless chassis and 18 hours of battery into an aluminium shell lighter than most notebooks. It wakes instantly, stays cool on your lap and shrugs off a full day of creative work.",
+    "price": 1099,
+    "badge": "New",
+    "featured": true,
+    "image": { "src": "1496181133206-80ce9b88a853", "alt": "Aero 14 laptop open on a light wooden desk beside a notebook" },
+    "gallery": [
+      { "src": "1525547719571-a2d4ac8945e2", "alt": "Close-up of a backlit laptop keyboard glowing in a dark room" },
+      { "src": "1593642632559-0c6d3fc62b89", "alt": "Aero 14 on a calm, minimal workspace beside a window" }
+    ],
+    "colors": [
+      { "name": "Graphite", "hex": "#3b3a3f" },
+      { "name": "Silver", "hex": "#d9d9de" },
+      { "name": "Midnight Violet", "hex": "#2e2140" }
+    ],
+    "stats": [
+      { "value": "18", "unit": "hrs", "label": "Battery life" },
+      { "value": "1.2", "unit": "kg", "label": "Featherlight chassis" },
+      { "value": "120", "unit": "Hz", "label": "2.8K display" }
+    ],
+    "highlights": [
+      { "title": "Silent by design", "body": "A fanless thermal system means zero noise, whether you're editing photos or writing at midnight." },
+      { "title": "A display that disappears", "body": "2.8K resolution, 500 nits and a 120Hz refresh rate. Text is crisp and motion stays smooth." },
+      { "title": "Charges in a coffee break", "body": "Fast charging takes you from 0 to 50% in 30 minutes over a single USB‑C cable." },
+      { "title": "Built to be carried", "body": "Unibody aluminium, 13.9 mm thin and light enough to forget it's in your bag." }
+    ],
+    "specs": [
+      { "label": "Display", "value": "14.2″ 2.8K IPS, 120Hz, 500 nits" },
+      { "label": "Processor", "value": "10-core, up to 4.6 GHz" },
+      { "label": "Memory", "value": "16 GB LPDDR5X" },
+      { "label": "Storage", "value": "512 GB NVMe SSD" },
+      { "label": "Battery", "value": "Up to 18 hours, 65W USB‑C" },
+      { "label": "Weight", "value": "1.2 kg" },
+      { "label": "Ports", "value": "2× USB‑C (USB4), USB‑A, 3.5 mm" },
+      { "label": "Wireless", "value": "Wi‑Fi 7, Bluetooth 5.4" }
+    ]
+  },
+  {
+    "id": "slate-11",
+    "name": "Slate 11",
+    "kind": "Tablet",
+    "category": "computing",
+    "sku": "TY-CMP-SLATE11",
+    "tagline": "Your canvas, unplugged.",
+    "summary": "An 11-inch tablet with a paper-feel display and pen support for sketching, notes and reading.",
+    "description": "Slate 11 pairs a laminated 11-inch display with near-zero pen latency, so sketches and handwritten notes feel natural. Quad speakers and a 12-hour battery make it just as good for the sofa.",
+    "price": 549,
+    "featured": false,
+    "image": { "src": "1544244015-0df4b3ffc6b0", "alt": "Slate 11 tablet with a colourful wallpaper on a dark desk next to a stylus" },
+    "gallery": [
+      { "src": "1561154464-82e9adf32764", "alt": "Hands holding Slate 11 showing a home screen of apps" }
+    ],
+    "colors": [
+      { "name": "Space Grey", "hex": "#4a4a4f" },
+      { "name": "Sand", "hex": "#e6dccb" }
+    ],
+    "stats": [
+      { "value": "11", "unit": "″", "label": "Laminated display" },
+      { "value": "12", "unit": "hrs", "label": "Battery life" },
+      { "value": "4", "label": "Speaker array" }
+    ],
+    "highlights": [
+      { "title": "Ink that keeps up", "body": "9 ms pen latency with 4,096 pressure levels for sketching that feels like paper." },
+      { "title": "Room-filling sound", "body": "A quad speaker array tuned for films, calls and music." },
+      { "title": "One cable for everything", "body": "USB‑C connects to displays, drives and fast chargers." }
+    ],
+    "specs": [
+      { "label": "Display", "value": "11″ 2.4K laminated, 90Hz" },
+      { "label": "Storage", "value": "128 GB / 256 GB" },
+      { "label": "Battery", "value": "Up to 12 hours" },
+      { "label": "Pen", "value": "TY Pen support, 4,096 levels" },
+      { "label": "Audio", "value": "Quad speakers, dual mics" },
+      { "label": "Weight", "value": "480 g" }
+    ]
+  },
+  {
+    "id": "keystroke-75",
+    "name": "Keystroke 75",
+    "kind": "Mechanical keyboard",
+    "category": "computing",
+    "sku": "TY-CMP-KEY75",
+    "tagline": "Every press, perfectly placed.",
+    "summary": "A compact 75% wireless mechanical keyboard with hot-swappable switches and a gasket-mounted feel.",
+    "description": "Keystroke 75 gives you a full function row in a compact footprint. Gasket mounting softens every keystroke, hot-swap sockets let you change switches without solder, and tri-mode wireless connects to three devices.",
+    "price": 179,
+    "badge": "Bestseller",
+    "featured": true,
+    "image": { "src": "1618384887929-16ec33fab9ef", "alt": "Keystroke 75 compact mechanical keyboard with orange accent keys on marble" },
+    "gallery": [
+      { "src": "1587829741301-dc798b83add3", "alt": "A low-profile white keyboard on a wooden desk" }
+    ],
+    "colors": [
+      { "name": "Carbon", "hex": "#2b2b2e" },
+      { "name": "Chalk", "hex": "#ecebe6" }
+    ],
+    "stats": [
+      { "value": "75", "unit": "%", "label": "Compact layout" },
+      { "value": "3", "label": "Paired devices" },
+      { "value": "200", "unit": "hrs", "label": "Battery, backlight off" }
+    ],
+    "highlights": [
+      { "title": "Gasket-mounted", "body": "Silicone gaskets float the plate for a softer, more even feel on every key." },
+      { "title": "Hot-swappable", "body": "Swap in any 3- or 5-pin switch in seconds, no soldering needed." },
+      { "title": "Tri-mode wireless", "body": "2.4 GHz, Bluetooth 5.1 and USB‑C, with one-tap switching." }
+    ],
+    "specs": [
+      { "label": "Layout", "value": "75%, 84 keys" },
+      { "label": "Switches", "value": "Pre-lubed linear, hot-swappable" },
+      { "label": "Connectivity", "value": "2.4 GHz, Bluetooth 5.1, USB‑C" },
+      { "label": "Battery", "value": "4,000 mAh" },
+      { "label": "Keycaps", "value": "Double-shot PBT" },
+      { "label": "Compatibility", "value": "macOS, Windows, Linux, iPadOS" }
+    ]
+  },
+  {
+    "id": "pulse-studio",
+    "name": "Pulse Studio",
+    "kind": "Wireless headphones",
+    "category": "audio",
+    "sku": "TY-AUD-PULSE",
+    "tagline": "Silence, then everything.",
+    "summary": "Over-ear headphones with adaptive noise cancelling, studio-tuned drivers and 40 hours of playback.",
+    "description": "Pulse Studio uses eight microphones to measure the world around you and cancel it in real time. Custom 40 mm drivers deliver a clean, wide soundstage, and memory-foam cushions keep long sessions comfortable.",
+    "price": 349,
+    "compareAtPrice": 399,
+    "badge": "Bestseller",
+    "featured": true,
+    "image": { "src": "1546435770-a3e426bf472b", "alt": "Pulse Studio over-ear headphones in matte black on a white background" },
+    "gallery": [
+      { "src": "1484704849700-f032a568e944", "alt": "Headphones resting on a warm wooden surface" }
+    ],
+    "colors": [
+      { "name": "Obsidian", "hex": "#1f1f22" },
+      { "name": "Fog", "hex": "#c9c9cf" },
+      { "name": "Plum", "hex": "#4b1f7e" }
+    ],
+    "stats": [
+      { "value": "40", "unit": "hrs", "label": "Playback" },
+      { "value": "8", "label": "ANC microphones" },
+      { "value": "5", "unit": "min", "label": "Charge = 4 hrs" }
+    ],
+    "highlights": [
+      { "title": "Adaptive noise cancelling", "body": "Eight mics adjust cancelling 200 times a second as the world around you changes." },
+      { "title": "Studio-tuned sound", "body": "Custom 40 mm drivers with a flat, honest response, tuned with working engineers." },
+      { "title": "Wear it all day", "body": "Memory-foam cushions and a 250 g frame that's easy to forget you're wearing." }
+    ],
+    "specs": [
+      { "label": "Drivers", "value": "40 mm dynamic, beryllium-coated" },
+      { "label": "Noise cancelling", "value": "Adaptive hybrid ANC, 8 mics" },
+      { "label": "Battery", "value": "40 hrs (ANC on)" },
+      { "label": "Codecs", "value": "LDAC, AAC, SBC" },
+      { "label": "Connectivity", "value": "Bluetooth 5.3, multipoint, USB‑C audio" },
+      { "label": "Weight", "value": "250 g" }
+    ]
+  },
+  {
+    "id": "orbit-buds",
+    "name": "Orbit Buds Pro",
+    "kind": "True wireless earbuds",
+    "category": "audio",
+    "sku": "TY-AUD-ORBIT",
+    "tagline": "Small enough to forget. Too good to.",
+    "summary": "Featherweight earbuds with active noise cancelling, spatial audio and a pocketable charging case.",
+    "description": "Orbit Buds Pro weigh 4.6 g each yet fit 11 mm drivers, active noise cancelling and spatial audio. The case adds three full charges and tops up on any wireless pad.",
+    "price": 199,
+    "badge": "New",
+    "featured": false,
+    "image": { "src": "1606220588913-b3aacb4d2f46", "alt": "Orbit Buds Pro in their charging case under deep red light" },
+    "gallery": [
+      { "src": "1590658268037-6bf12165a8df", "alt": "Several pairs of earbuds and cases on a lavender surface" }
+    ],
+    "colors": [
+      { "name": "Onyx", "hex": "#151517" },
+      { "name": "Pearl", "hex": "#f1f1f3" }
+    ],
+    "stats": [
+      { "value": "32", "unit": "hrs", "label": "With case" },
+      { "value": "4.6", "unit": "g", "label": "Per earbud" },
+      { "value": "IP", "unit": "X5", "label": "Sweat resistant" }
+    ],
+    "highlights": [
+      { "title": "Noise cancelling, shrunk", "body": "Hybrid ANC in a 4.6 g earbud, with a transparency mode for when you need to hear." },
+      { "title": "Spatial audio", "body": "Head tracking places sound around you for films and live recordings." },
+      { "title": "Wireless charging", "body": "Drop the case on any Qi pad, or use USB‑C fast charge." }
+    ],
+    "specs": [
+      { "label": "Drivers", "value": "11 mm dynamic" },
+      { "label": "Noise cancelling", "value": "Hybrid ANC, transparency mode" },
+      { "label": "Battery", "value": "8 hrs buds, 32 hrs with case" },
+      { "label": "Water resistance", "value": "IPX5" },
+      { "label": "Charging", "value": "USB‑C, Qi wireless" }
+    ]
+  },
+  {
+    "id": "halo-on-ear",
+    "name": "Halo On‑Ear",
+    "kind": "Wired headphones",
+    "category": "audio",
+    "sku": "TY-AUD-HALO",
+    "tagline": "Classic wire. Modern clarity.",
+    "summary": "Lightweight wired on-ear headphones with a detachable cable and a warm, natural sound.",
+    "description": "Halo On‑Ear is built for listeners who like a cable. 32-ohm drivers run straight from a phone or laptop, the cable detaches for easy replacement, and the folding frame packs flat.",
+    "price": 129,
+    "featured": false,
+    "image": { "src": "1583394838336-acd977736f90", "alt": "Halo On-Ear wired headphones in black on a white background" },
+    "gallery": [],
+    "colors": [
+      { "name": "Black", "hex": "#1d1d1f" },
+      { "name": "Tan", "hex": "#b98a5e" }
+    ],
+    "stats": [
+      { "value": "32", "unit": "Ω", "label": "Easy to drive" },
+      { "value": "180", "unit": "g", "label": "Lightweight" },
+      { "value": "0", "unit": "ms", "label": "Latency" }
+    ],
+    "highlights": [
+      { "title": "Zero latency", "body": "A wired connection means perfect sync for music production and gaming." },
+      { "title": "Detachable cable", "body": "A standard 3.5 mm cable that's easy to replace or upgrade." }
+    ],
+    "specs": [
+      { "label": "Drivers", "value": "40 mm dynamic, 32 Ω" },
+      { "label": "Frequency response", "value": "15 Hz – 25 kHz" },
+      { "label": "Cable", "value": "1.2 m detachable, 3.5 mm" },
+      { "label": "Weight", "value": "180 g" }
+    ]
+  },
+  {
+    "id": "resonance-monitors",
+    "name": "Resonance R5",
+    "kind": "Studio monitors (pair)",
+    "category": "audio",
+    "sku": "TY-AUD-R5",
+    "tagline": "The truth, at any volume.",
+    "summary": "Active bookshelf monitors with a 5-inch woofer, silk-dome tweeter and room-tuning controls.",
+    "description": "Resonance R5 monitors give you an accurate, uncoloured picture of your mix. Bi-amplified 50 W drivers, a front-firing port and rear room controls make them a good fit for small studios and desks.",
+    "price": 429,
+    "featured": false,
+    "image": { "src": "1545454675-3531b543be5d", "alt": "A Resonance R5 bookshelf monitor speaker in dark wood against a teal wall" },
+    "gallery": [],
+    "colors": [
+      { "name": "Walnut", "hex": "#5a3d2b" },
+      { "name": "Matte Black", "hex": "#202022" }
+    ],
+    "stats": [
+      { "value": "2×50", "unit": "W", "label": "Bi-amplified" },
+      { "value": "5", "unit": "″", "label": "Kevlar woofer" },
+      { "value": "48", "unit": "Hz", "label": "Low-end extension" }
+    ],
+    "highlights": [
+      { "title": "Room tuning", "body": "Desk and wall EQ switches compensate for wherever the monitors end up." },
+      { "title": "Every input", "body": "XLR, TRS, RCA and Bluetooth 5.3 for studio and everyday listening." }
+    ],
+    "specs": [
+      { "label": "Drivers", "value": "5″ Kevlar woofer, 1″ silk dome tweeter" },
+      { "label": "Amplification", "value": "2×50 W Class D per speaker" },
+      { "label": "Frequency response", "value": "48 Hz – 22 kHz" },
+      { "label": "Inputs", "value": "XLR, TRS, RCA, Bluetooth 5.3" }
+    ]
+  },
+  {
+    "id": "arc-watch",
+    "name": "Arc Watch 2",
+    "kind": "Smartwatch",
+    "category": "wearables",
+    "sku": "TY-WRB-ARC2",
+    "tagline": "Time, beautifully kept.",
+    "summary": "A ceramic smartwatch with a sapphire display, health sensors and a seven-day battery.",
+    "description": "Arc Watch 2 tracks heart rate, sleep, blood oxygen and over 100 workouts, and still lasts a full week between charges. The always-on sapphire display stays readable in direct sun.",
+    "price": 299,
+    "badge": "New",
+    "featured": true,
+    "image": { "src": "1523275335684-37898b6baf30", "alt": "Arc Watch 2 in white with a matching sport strap on a white surface" },
+    "gallery": [
+      { "src": "1498049794561-7780e7231661", "alt": "Arc Watch 2 in an everyday carry flat lay on a white desk" }
+    ],
+    "colors": [
+      { "name": "Ceramic White", "hex": "#f2f2f2" },
+      { "name": "Slate", "hex": "#3d3e44" }
+    ],
+    "stats": [
+      { "value": "7", "unit": "days", "label": "Battery life" },
+      { "value": "100", "unit": "+", "label": "Workout modes" },
+      { "value": "5", "unit": "ATM", "label": "Water resistant" }
+    ],
+    "highlights": [
+      { "title": "A week per charge", "body": "Seven days of typical use, or 30 hours with continuous GPS." },
+      { "title": "Health, in focus", "body": "Heart rate, SpO₂, sleep stages and stress, all in one clear daily summary." },
+      { "title": "Sapphire and ceramic", "body": "Scratch-resistant materials that still look new after a year." }
+    ],
+    "specs": [
+      { "label": "Display", "value": "1.4″ AMOLED, sapphire glass" },
+      { "label": "Case", "value": "42 mm ceramic" },
+      { "label": "Sensors", "value": "Optical HR, SpO₂, accelerometer, gyroscope" },
+      { "label": "Battery", "value": "Up to 7 days" },
+      { "label": "Water resistance", "value": "5 ATM" },
+      { "label": "Compatibility", "value": "iOS and Android" }
+    ]
+  },
+  {
+    "id": "lumen-x1",
+    "name": "Lumen X1",
+    "kind": "Mirrorless camera",
+    "category": "imaging",
+    "sku": "TY-IMG-LUMENX1",
+    "tagline": "Light, caught honestly.",
+    "summary": "A full-frame mirrorless camera with in-body stabilisation, 6K video and a weather-sealed body.",
+    "description": "Lumen X1 pairs a 33 MP full-frame sensor with 7-stop in-body stabilisation and subject-tracking autofocus. It records oversampled 6K video and is sealed against dust and rain.",
+    "price": 1499,
+    "featured": false,
+    "image": { "src": "1516035069371-29a1b244cc32", "alt": "Lumen X1 mirrorless camera and lenses on a dark surface" },
+    "gallery": [],
+    "colors": [{ "name": "Black", "hex": "#151517" }],
+    "stats": [
+      { "value": "33", "unit": "MP", "label": "Full-frame sensor" },
+      { "value": "7", "unit": "stops", "label": "Stabilisation" },
+      { "value": "6K", "label": "Oversampled video" }
+    ],
+    "highlights": [
+      { "title": "Autofocus that sees", "body": "Subject tracking for people, animals and vehicles, even in low light." },
+      { "title": "Weather sealed", "body": "Gasketed magnesium body built for rain, dust and travel." }
+    ],
+    "specs": [
+      { "label": "Sensor", "value": "33 MP full-frame BSI CMOS" },
+      { "label": "Stabilisation", "value": "5-axis IBIS, up to 7 stops" },
+      { "label": "Video", "value": "6K 30p, 4K 60p, 10-bit" },
+      { "label": "Viewfinder", "value": "3.69M-dot OLED" },
+      { "label": "Weight", "value": "658 g (body)" }
+    ]
+  },
+  {
+    "id": "skyline-mini",
+    "name": "Skyline Mini",
+    "kind": "Camera drone",
+    "category": "imaging",
+    "sku": "TY-IMG-SKYMINI",
+    "tagline": "The view from up there.",
+    "summary": "A 249 g folding drone with a 4K stabilised camera, obstacle sensing and 34-minute flights.",
+    "description": "Skyline Mini folds smaller than a water bottle and weighs under 250 g, so in many regions it needs no registration. A 3-axis gimbal keeps 4K footage smooth, and obstacle sensing helps you fly with confidence.",
+    "price": 649,
+    "featured": true,
+    "image": { "src": "1507582020474-9a35b7d455d9", "alt": "Skyline Mini drone flying low over a calm blue lake" },
+    "gallery": [
+      { "src": "1473968512647-3e447244af8f", "alt": "Skyline Mini hovering above a dense pine forest" }
+    ],
+    "colors": [
+      { "name": "Storm Grey", "hex": "#5b5d63" },
+      { "name": "Arctic", "hex": "#f3f4f6" }
+    ],
+    "stats": [
+      { "value": "249", "unit": "g", "label": "Take-off weight" },
+      { "value": "34", "unit": "min", "label": "Flight time" },
+      { "value": "4K", "label": "60fps HDR" }
+    ],
+    "highlights": [
+      { "title": "Under 250 grams", "body": "Light enough to travel anywhere, and exempt from registration in many regions." },
+      { "title": "3-axis gimbal", "body": "Mechanical stabilisation for smooth 4K footage even in wind." },
+      { "title": "Fly with confidence", "body": "Forward and downward sensors with automatic return-to-home." }
+    ],
+    "specs": [
+      { "label": "Camera", "value": "1/1.3″ CMOS, 48 MP" },
+      { "label": "Video", "value": "4K 60fps HDR" },
+      { "label": "Flight time", "value": "Up to 34 minutes" },
+      { "label": "Range", "value": "10 km video transmission" },
+      { "label": "Weight", "value": "249 g" }
+    ]
+  },
+  {
+    "id": "stage-keys-61",
+    "name": "Stage Keys 61",
+    "kind": "MIDI keyboard controller",
+    "category": "instruments",
+    "sku": "TY-INS-SK61",
+    "tagline": "Play it like you mean it.",
+    "summary": "A 61-key semi-weighted controller with aftertouch, assignable pads and plug-and-play setup.",
+    "description": "Stage Keys 61 has a semi-weighted keybed with channel aftertouch that responds to every nuance of your playing. Sixteen velocity pads, eight endless encoders and class-compliant USB‑C work with any DAW.",
+    "price": 399,
+    "badge": "Limited",
+    "featured": true,
+    "image": { "src": "1571974599782-87624638275e", "alt": "Close-up of piano keys in soft, warm light" },
+    "gallery": [
+      { "src": "1511379938547-c1f69419868d", "alt": "A sunlit home studio with acoustic guitars and a keyboard" },
+      { "src": "1598488035139-bdbb2231ce04", "alt": "A music studio desk glowing in violet and amber light" }
+    ],
+    "colors": [{ "name": "Studio Black", "hex": "#18181a" }],
+    "stats": [
+      { "value": "61", "label": "Semi-weighted keys" },
+      { "value": "16", "label": "Velocity pads" },
+      { "value": "0", "unit": "drivers", "label": "Class compliant" }
+    ],
+    "highlights": [
+      { "title": "Expressive keybed", "body": "Semi-weighted action with channel aftertouch for leads that breathe." },
+      { "title": "Built for performance", "body": "Pads, encoders and transport controls that map to your DAW automatically." }
+    ],
+    "specs": [
+      { "label": "Keys", "value": "61 semi-weighted, velocity & aftertouch" },
+      { "label": "Controls", "value": "16 RGB pads, 8 endless encoders, 9 faders" },
+      { "label": "Connectivity", "value": "USB‑C, 5-pin MIDI out, sustain input" },
+      { "label": "Compatibility", "value": "Class compliant: macOS, Windows, iPadOS" }
+    ]
+  },
+  {
+    "id": "maker-lab-kit",
+    "name": "Maker Lab Kit",
+    "kind": "Electronics kit",
+    "category": "instruments",
+    "sku": "TY-INS-MAKER",
+    "tagline": "Ideas, wired up.",
+    "summary": "Over 200 components, a microcontroller and guided projects, from blinking lights to robotics.",
+    "description": "Maker Lab Kit has everything you need to start building electronics: a microcontroller board, sensors, displays, motors and breadboards, all organised in a stackable case with 30 guided projects.",
+    "price": 149,
+    "featured": false,
+    "image": { "src": "1555664424-778a1e5e1b48", "alt": "Electronics components, a microcontroller and sensors laid out neatly" },
+    "gallery": [
+      { "src": "1581092160562-40aa08e78837", "alt": "An engineer sketching a circuit design at a workbench" }
+    ],
+    "colors": [{ "name": "Lab Edition", "hex": "#2b6cb0" }],
+    "stats": [
+      { "value": "200", "unit": "+", "label": "Components" },
+      { "value": "30", "label": "Guided projects" },
+      { "value": "12", "unit": "+", "label": "Ages" }
+    ],
+    "highlights": [
+      { "title": "Learn by building", "body": "Thirty projects, from first circuits to sensor-driven robots." },
+      { "title": "Organised to last", "body": "A labelled, stackable case keeps every resistor in its place." }
+    ],
+    "specs": [
+      { "label": "Board", "value": "32-bit microcontroller, Wi‑Fi + Bluetooth" },
+      { "label": "Includes", "value": "Sensors, OLED display, servos, breadboards" },
+      { "label": "Projects", "value": "30 guided, with online lessons" }
+    ]
+  }
+]

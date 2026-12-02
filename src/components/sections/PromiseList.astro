@@ -1,0 +1,108 @@
+---
+/** Store promises, generated from site.commerce so the copy never disagrees with policy. */
+import { site } from '@/config/site';
+import { formatPrice } from '@/lib/format';
+import type { IconName } from '@/lib/icons';
+import Icon from '@/components/ui/Icon.astro';
+
+const { freeShippingThreshold, returnDays, warrantyYears } = site.commerce;
+
+const promises: { icon: IconName; title: string; body: string; href: string }[] = [
+  {
+    icon: 'truck',
+    title: 'Free delivery',
+    body: `On every order over ${formatPrice(freeShippingThreshold)}, tracked to your door.`,
+    href: '/support#orders',
+  },
+  {
+    icon: 'return',
+    title: `${returnDays}-day returns`,
+    body: 'Changed your mind? Send it back in its original packaging.',
+    href: '/support#returns',
+  },
+  {
+    icon: 'shield',
+    title: `${warrantyYears}-year warranty`,
+    body: 'Every product is covered, and every repair goes through us.',
+    href: '/support#warranty',
+  },
+  {
+    icon: 'chat',
+    title: 'Real experts',
+    body: 'Talk to people who use this gear every day, before and after you buy.',
+    href: '/support#contact',
+  },
+];
+---
+
+<ul class="promises" role="list" data-reveal-group>
+  {
+    promises.map((p) => (
+      <li>
+        <a class="promise" href={p.href}>
+          <span class="promise__icon">
+            <Icon name={p.icon} size={22} />
+          </span>
+          <span class="promise__title">{p.title}</span>
+          <span class="promise__body">{p.body}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .promises {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+  }
+
+  .promise {
+    display: grid;
+    gap: var(--space-xs);
+    height: 100%;
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    background: var(--c-canvas);
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+
+  .promise:hover {
+    transform: translateY(-3px);
+  }
+
+  .promise__icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: var(--space-sm);
+    border-radius: var(--radius-md);
+    background: var(--c-parchment);
+    color: var(--brand-violet);
+  }
+
+  .promise__title {
+    font-weight: 600;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .promise__body {
+    color: var(--c-ink-56);
+    font-size: var(--fs-caption);
+    line-height: 1.43;
+  }
+
+  @media (max-width: 1068px) {
+    .promises {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .promises {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,115 @@
+---
+/**
+ * Horizontal scroll-snap rail with previous/next controls. Native scrolling
+ * (touch, trackpad, keyboard) does the work; the buttons just nudge it along.
+ * Slides go in the default slot as <li> elements.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  label: string;
+  /** Slide width as a CSS length, e.g. "min(80vw, 22rem)". */
+  slide?: string;
+}
+
+const { label, slide = 'min(78vw, 22rem)' } = Astro.props;
+---
+
+<div class="carousel" data-carousel style={{ '--slide': slide }}>
+  <ul class="carousel__track" role="list" aria-label={label} tabindex="0" data-carousel-track>
+    <slot />
+  </ul>
+  <div class="carousel__controls">
+    <button type="button" class="carousel__btn" data-carousel-prev aria-label="Previous" disabled>
+      <Icon name="chevron-left" size={18} />
+    </button>
+    <button type="button" class="carousel__btn" data-carousel-next aria-label="Next">
+      <Icon name="chevron-right" size={18} />
+    </button>
+  </div>
+</div>
+
+<style>
+  .carousel {
+    --_edge: max(var(--gutter), calc((100vw - var(--container-max)) / 2));
+  }
+
+  .carousel__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--slide);
+    gap: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+    padding-inline: var(--_edge);
+    padding-block: var(--space-xs) var(--space-lg);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--_edge);
+    scrollbar-width: none;
+  }
+
+  .carousel__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carousel__track > :global(li) {
+    scroll-snap-align: start;
+  }
+
+  .carousel__controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-sm);
+    padding-inline: var(--_edge);
+  }
+
+  .carousel__btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-pill);
+    background: rgb(210 210 215 / 0.64);
+    color: var(--c-ink);
+    transition: opacity var(--dur-base) ease, transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) ease;
+  }
+
+  .carousel__btn:hover:not(:disabled) {
+    background: rgb(210 210 215 / 0.9);
+  }
+
+  .carousel__btn:active:not(:disabled) {
+    transform: scale(0.92);
+  }
+
+  .carousel__btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  :global([data-surface='dark']) .carousel__btn {
+    background: rgb(255 255 255 / 0.12);
+    color: var(--c-on-dark);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
+    if (!track || !prev || !next) return;
+
+    const step = () => (track.firstElementChild as HTMLElement | null)?.offsetWidth ?? track.clientWidth * 0.8;
+    const update = () => {
+      prev.disabled = track.scrollLeft <= 4;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    };
+
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+    update();
+  });
+</script>

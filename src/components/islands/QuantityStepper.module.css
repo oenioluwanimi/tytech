@@ -1,0 +1,41 @@
+.stepper {
+  --_size: 2.75rem;
+
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--c-hairline);
+  border-radius: var(--radius-pill);
+  background: var(--c-canvas);
+}
+
+.stepper[data-compact='true'] {
+  --_size: 2rem;
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: var(--_size);
+  height: var(--_size);
+  border-radius: var(--radius-pill);
+  transition: background-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+}
+
+.stepper button:hover:not(:disabled) {
+  background: var(--c-parchment);
+}
+
+.stepper button:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+.stepper button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.stepper output {
+  min-width: 1.75ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}

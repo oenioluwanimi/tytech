@@ -1,0 +1,60 @@
+---
+/**
+ * Everything search engines and social cards read: title, description,
+ * canonical URL, Open Graph, Twitter and JSON-LD. Lives in <head>, and every
+ * page sets it through BaseLayout props.
+ */
+import { site } from '@/config/site';
+import { graph, organizationSchema, websiteSchema } from '@/lib/schema';
+import { cleanPath } from '@/lib/url';
+
+export interface SeoProps {
+  title?: string;
+  description?: string;
+  /** Root-relative path or absolute URL. */
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'product' | 'article';
+  noindex?: boolean;
+  /** Extra JSON-LD nodes; Organization and WebSite are always included. */
+  schema?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = site.description,
+  image = site.ogImage,
+  imageAlt = `${site.name}: ${site.tagline}`,
+  type = 'website',
+  noindex = false,
+  schema = [],
+} = Astro.props as SeoProps;
+
+const origin = Astro.site ?? new URL(Astro.url.origin);
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name}: ${site.tagline}`;
+const path = cleanPath(Astro.url.pathname);
+const canonical = new URL(path, origin).toString();
+const imageUrl = new URL(image, origin).toString();
+const jsonLd = graph(organizationSchema(origin), websiteSchema(origin), ...schema);
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+
+<meta property="og:site_name" content={site.name} />
+<meta property="og:type" content={type === 'product' ? 'product' : type} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:alt" content={imageAlt} />
+<meta property="og:locale" content={site.locale} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

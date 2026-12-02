@@ -1,0 +1,156 @@
+.root {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.group {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  padding: 0;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
+
+.value {
+  margin-left: 0.5em;
+  color: var(--c-ink-56);
+  font-weight: 400;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.swatch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.swatch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Selection ring sits outside the dot, like a jeweller's setting. */
+.swatch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px transparent;
+  transition: box-shadow var(--dur-base) var(--ease-out);
+}
+
+.swatch:has(input:checked)::after {
+  box-shadow: inset 0 0 0 2px var(--c-action);
+}
+
+.swatch:has(input:focus-visible)::after {
+  box-shadow: inset 0 0 0 2px var(--c-focus), 0 0 0 3px rgb(122 79 208 / 0.25);
+}
+
+.dot {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12), inset 0 -6px 10px rgb(0 0 0 / 0.12);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.swatch:hover .dot {
+  transform: scale(1.06);
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--c-hairline);
+}
+
+.total {
+  font-size: var(--fs-display-md);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.fine {
+  margin-top: var(--space-xs);
+  color: var(--c-ink-56);
+  font-size: var(--fs-caption);
+}
+
+.cta {
+  position: relative;
+  display: inline-grid;
+  min-width: 11rem;
+  min-height: 3.25rem;
+  padding: 0.875rem 1.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--c-action);
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 300;
+  overflow: hidden;
+  transition: background-color var(--dur-base) ease, transform var(--dur-fast) var(--ease-out);
+}
+
+.cta:hover:not(:disabled) {
+  background: var(--c-action-strong);
+}
+
+.cta:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.cta:disabled {
+  background: var(--c-ink-48);
+  cursor: not-allowed;
+}
+
+.ctaLabel,
+.ctaDone {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  transition: transform 500ms var(--ease-out), opacity 300ms ease;
+}
+
+.ctaDone {
+  transform: translateY(120%);
+  opacity: 0;
+}
+
+.cta[data-added='true'] .ctaLabel {
+  transform: translateY(-120%);
+  opacity: 0;
+}
+
+.cta[data-added='true'] .ctaDone {
+  transform: none;
+  opacity: 1;
+}

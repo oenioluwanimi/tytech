@@ -1,0 +1,83 @@
+---
+/**
+ * Progressive-enhancement newsletter form. It posts to `site.forms.newsletter`
+ * when that's configured, and otherwise falls back to a mailto so no signup is
+ * ever silently lost.
+ */
+import { site } from '@/config/site';
+import Icon from '@/components/ui/Icon.astro';
+
+const action = site.forms.newsletter || `mailto:${site.contact.email}?subject=Newsletter`;
+const method = site.forms.newsletter ? 'post' : 'get';
+---
+
+<form class="newsletter" action={action} method={method}>
+  <label class="newsletter__label" for="newsletter-email">Get early access to new arrivals</label>
+  <div class="newsletter__field">
+    <input
+      id="newsletter-email"
+      type="email"
+      name="email"
+      required
+      autocomplete="email"
+      placeholder="you@example.com"
+    />
+    <button type="submit" aria-label="Subscribe">
+      <Icon name="arrow-up-right" size={18} />
+    </button>
+  </div>
+</form>
+
+<style>
+  .newsletter {
+    display: grid;
+    gap: var(--space-xs);
+    max-width: 24rem;
+    margin-top: var(--space-xs);
+  }
+
+  .newsletter__label {
+    color: var(--c-ink);
+    font-size: var(--fs-caption);
+    font-weight: 600;
+  }
+
+  .newsletter__field {
+    display: flex;
+    align-items: center;
+    height: 2.75rem;
+    padding: 0.25rem 0.25rem 0.25rem 1.125rem;
+    border: 1px solid var(--c-hairline);
+    border-radius: var(--radius-pill);
+    background: var(--c-canvas);
+    transition: border-color var(--dur-fast) ease;
+  }
+
+  .newsletter__field:focus-within {
+    border-color: var(--c-action);
+  }
+
+  .newsletter input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: var(--fs-caption);
+  }
+
+  .newsletter button {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-pill);
+    background: var(--c-action);
+    color: #fff;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .newsletter button:active {
+    transform: scale(0.92);
+  }
+</style>

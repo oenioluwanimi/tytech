@@ -1,0 +1,56 @@
+---
+import type { Crumb } from '@/lib/schema';
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  crumbs: Crumb[];
+}
+
+const { crumbs } = Astro.props;
+---
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol role="list">
+    {
+      crumbs.map((crumb, i) => {
+        const last = i === crumbs.length - 1;
+        return (
+          <li>
+            {last ? (
+              <span aria-current="page">{crumb.name}</span>
+            ) : (
+              <>
+                <a href={crumb.href}>{crumb.name}</a>
+                <Icon name="chevron-right" size={12} />
+              </>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>
+
+<style>
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    color: var(--_muted, var(--c-ink-56));
+    font-size: var(--fs-fine);
+  }
+
+  .crumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .crumbs a:hover {
+    color: var(--c-action);
+  }
+
+  .crumbs [aria-current='page'] {
+    color: var(--_fg, var(--c-ink));
+  }
+</style>

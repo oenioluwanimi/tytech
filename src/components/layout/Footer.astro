@@ -1,0 +1,132 @@
+---
+import { footerNav } from '@/config/navigation';
+import { site } from '@/config/site';
+import Container from '@/components/ui/Container.astro';
+import Logo from '@/components/ui/Logo.astro';
+import NewsletterForm from '@/components/sections/NewsletterForm.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer" data-surface="light">
+  <Container>
+    <div class="footer__top">
+      <div class="footer__intro">
+        <a href="/" aria-label="TY Tech home"><Logo size={30} /></a>
+        <p class="footer__tagline">{site.tagline}</p>
+        <NewsletterForm />
+      </div>
+
+      <nav class="footer__nav" aria-label="Footer">
+        {
+          footerNav.map((group) => (
+            <div class="footer__group">
+              <h2 class="footer__heading">{group.title}</h2>
+              <ul role="list">
+                {group.links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      target={link.external ? '_blank' : undefined}
+                      rel={link.external ? 'noopener noreferrer' : undefined}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div class="footer__legal">
+      <p>Copyright © {year} {site.legalName} All rights reserved.</p>
+      <p>
+        <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+        <span aria-hidden="true"> · </span>
+        {site.contact.hours}
+      </p>
+    </div>
+  </Container>
+</footer>
+
+<style>
+  .footer {
+    padding-block: var(--space-3xl) var(--space-xl);
+    background: var(--c-parchment);
+    color: var(--c-ink-80);
+    font-size: var(--fs-caption);
+  }
+
+  .footer__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr);
+    gap: var(--space-3xl);
+    padding-bottom: var(--space-2xl);
+    border-bottom: 1px solid var(--c-hairline);
+  }
+
+  .footer__intro {
+    display: grid;
+    align-content: start;
+    gap: var(--space-md);
+  }
+
+  .footer__tagline {
+    color: var(--c-ink-56);
+    font-size: var(--fs-body);
+  }
+
+  .footer__nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-xl);
+  }
+
+  .footer__heading {
+    margin-bottom: var(--space-xs);
+    color: var(--c-ink);
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .footer__group a {
+    line-height: 2.2;
+    color: var(--c-ink-56);
+    transition: color var(--dur-fast) ease;
+  }
+
+  .footer__group a:hover {
+    color: var(--c-ink);
+  }
+
+  .footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-xl);
+    padding-top: var(--space-lg);
+    color: var(--c-ink-48);
+    font-size: var(--fs-fine);
+  }
+
+  .footer__legal a:hover {
+    color: var(--c-ink);
+  }
+
+  @media (max-width: 833px) {
+    .footer__top {
+      grid-template-columns: 1fr;
+      gap: var(--space-2xl);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer__nav {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

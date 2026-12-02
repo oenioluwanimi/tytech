@@ -1,0 +1,156 @@
+---
+/**
+ * The one button. Renders <a> when given an href, otherwise <button>.
+ *   primary   → filled pill (brand violet; gold on dark surfaces)
+ *   secondary → outlined pill
+ *   link      → text link with a trailing chevron ("Learn more ›")
+ *   ghost     → quiet pill for low-emphasis actions
+ */
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+type Variant = 'primary' | 'secondary' | 'link' | 'ghost';
+type Size = 'md' | 'lg';
+
+type Props = {
+  variant?: Variant;
+  size?: Size;
+  href?: string;
+  class?: string;
+} & HTMLAttributes<'a'> &
+  HTMLAttributes<'button'>;
+
+const { variant = 'primary', size = 'md', href, class: className, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const external = href?.startsWith('http');
+---
+
+<Tag
+  class:list={['btn', `btn--${variant}`, `btn--${size}`, className]}
+  href={href}
+  type={href ? undefined : (rest.type ?? 'button')}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  {...rest}
+>
+  <span class="btn__label"><slot /></span>
+  {variant === 'link' && <Icon name="chevron-right" size={16} class="btn__chevron" />}
+</Tag>
+
+<style>
+  .btn {
+    --_bg: transparent;
+    --_fg: var(--c-action);
+    --_border: transparent;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: 2.75rem;
+    padding: 0.6875rem 1.375rem;
+    border: 1px solid var(--_border);
+    border-radius: var(--radius-pill);
+    background: var(--_bg);
+    color: var(--_fg);
+    font-size: var(--fs-body);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: var(--tracking-body);
+    white-space: nowrap;
+    transition:
+      background-color var(--dur-fast) ease,
+      color var(--dur-fast) ease,
+      border-color var(--dur-fast) ease,
+      transform var(--dur-fast) var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn:active {
+    transform: scale(0.95);
+  }
+
+  .btn--lg {
+    min-height: 3.25rem;
+    padding: 0.875rem 1.75rem;
+    font-size: 1.125rem;
+    font-weight: 300;
+  }
+
+  .btn--primary {
+    --_bg: var(--c-action);
+    --_fg: #fff;
+  }
+
+  .btn--primary:hover {
+    --_bg: var(--c-action-strong);
+  }
+
+  .btn--secondary {
+    --_fg: var(--c-action);
+    --_border: currentColor;
+  }
+
+  .btn--secondary:hover {
+    --_bg: var(--c-action);
+    --_fg: #fff;
+    --_border: var(--c-action);
+  }
+
+  .btn--ghost {
+    --_bg: var(--c-pearl);
+    --_fg: var(--c-ink-80);
+    --_border: var(--c-hairline-soft);
+  }
+
+  .btn--ghost:hover {
+    --_bg: var(--c-parchment);
+  }
+
+  .btn--link {
+    min-height: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .btn--link:hover .btn__label {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .btn--link :global(.btn__chevron) {
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .btn--link:hover :global(.btn__chevron) {
+    transform: translateX(3px);
+  }
+
+  /* Dark surfaces swap to the gold accent. */
+  :global([data-surface='dark']) .btn--primary {
+    --_bg: var(--brand-gold);
+    --_fg: var(--c-ink);
+  }
+
+  :global([data-surface='dark']) .btn--primary:hover {
+    --_bg: #ffd24d;
+  }
+
+  :global([data-surface='dark']) .btn--secondary,
+  :global([data-surface='dark']) .btn--link {
+    --_fg: var(--c-action-on-dark);
+  }
+
+  :global([data-surface='dark']) .btn--secondary:hover {
+    --_bg: var(--brand-gold);
+    --_fg: var(--c-ink);
+    --_border: var(--brand-gold);
+  }
+
+  :global([data-surface='dark']) .btn--ghost {
+    --_bg: rgb(255 255 255 / 0.08);
+    --_fg: var(--c-on-dark);
+    --_border: var(--c-hairline-dark);
+  }
+</style>

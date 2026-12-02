@@ -1,0 +1,39 @@
+---
+import { formatPrice } from '@/lib/format';
+
+interface Props {
+  amount: number;
+  compareAt?: number;
+  prefix?: string;
+  class?: string;
+}
+
+const { amount, compareAt, prefix, class: className } = Astro.props;
+---
+
+<p class:list={['price', className]}>
+  {prefix && <span class="price__prefix">{prefix} </span>}
+  <span class="price__amount">{formatPrice(amount)}</span>
+  {
+    compareAt && compareAt > amount && (
+      <s class="price__compare">
+        <span class="sr-only">Was </span>
+        {formatPrice(compareAt)}
+      </s>
+    )
+  }
+</p>
+
+<style>
+  .price {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .price__compare {
+    color: var(--_muted, var(--c-ink-48));
+    font-size: 0.875em;
+  }
+</style>

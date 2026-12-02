@@ -1,0 +1,214 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageIntro from '@/components/sections/PageIntro.astro';
+import Section from '@/components/ui/Section.astro';
+import Container from '@/components/ui/Container.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Icon from '@/components/ui/Icon.astro';
+import PromiseList from '@/components/sections/PromiseList.astro';
+import { site } from '@/config/site';
+import { formatPrice } from '@/lib/format';
+import type { IconName } from '@/lib/icons';
+import { breadcrumbSchema, faqSchema } from '@/lib/schema';
+
+const { freeShippingThreshold, returnDays, warrantyYears } = site.commerce;
+
+const topics = [
+  {
+    id: 'orders',
+    title: 'Orders & delivery',
+    faqs: [
+      {
+        question: 'How much does delivery cost?',
+        answer: `Delivery is free on orders over ${formatPrice(freeShippingThreshold)}. Smaller orders have a flat delivery fee, shown at checkout.`,
+      },
+      {
+        question: 'When will my order arrive?',
+        answer: 'In-stock items ship within 1–2 business days. You’ll get a tracking link by email as soon as your order leaves us.',
+      },
+    ],
+  },
+  {
+    id: 'returns',
+    title: 'Returns',
+    faqs: [
+      {
+        question: 'What is your return policy?',
+        answer: `You can return any product within ${returnDays} days of delivery, in its original packaging, for a full refund.`,
+      },
+      {
+        question: 'How do I start a return?',
+        answer: `Email ${site.contact.email} with your order number and we’ll send a prepaid return label.`,
+      },
+    ],
+  },
+  {
+    id: 'warranty',
+    title: 'Warranty',
+    faqs: [
+      {
+        question: 'What does the warranty cover?',
+        answer: `Every product includes a ${warrantyYears}-year warranty against manufacturing defects. We handle the repair or replacement directly.`,
+      },
+    ],
+  },
+];
+
+const contacts: { icon: IconName; label: string; value: string; href?: string }[] = [
+  { icon: 'mail', label: 'Email', value: site.contact.email, href: `mailto:${site.contact.email}` },
+  { icon: 'phone', label: 'Phone', value: site.contact.phone, href: `tel:${site.contact.phone.replace(/[^\d+]/g, '')}` },
+  { icon: 'clock', label: 'Hours', value: site.contact.hours },
+];
+
+const origin = Astro.site ?? Astro.url;
+---
+
+<BaseLayout
+  title="Support & help centre"
+  description={`Help with orders, delivery, ${returnDays}-day returns and the ${warrantyYears}-year warranty, or contact the ${site.name} team directly.`}
+  schema={[breadcrumbSchema([{ name: 'Support', href: '/support' }], origin), faqSchema(topics.flatMap((t) => t.faqs))]}
+>
+  <PageIntro eyebrow="Support" title="How can we help?" lead="Quick answers to common questions, and real people when you need them." />
+
+  <Section surface="parchment" spacing="compact">
+    <Container>
+      <PromiseList />
+    </Container>
+  </Section>
+
+  {
+    topics.map((topic) => (
+      <Section surface="canvas" spacing="compact" id={topic.id} class="topic">
+        <Container width="narrow">
+          <h2 class="topic__title" data-reveal>{topic.title}</h2>
+          <div class="faqs">
+            {topic.faqs.map((faq) => (
+              <details class="faq" data-reveal>
+                <summary>
+                  <span>{faq.question}</span>
+                  <Icon name="plus" size={18} class="faq__icon" />
+                </summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </Container>
+      </Section>
+    ))
+  }
+
+  <Section surface="dark" id="contact">
+    <Container>
+      <SectionHeader eyebrow="Contact" title="Still stuck? Talk to us." align="start" class="contact-heading" />
+      <ul class="contacts" role="list" data-reveal-group>
+        {
+          contacts.map((c) => (
+            <li class="contact">
+              <Icon name={c.icon} size={22} />
+              <span class="label contact__label">{c.label}</span>
+              {c.href ? (
+                <a class="contact__value" href={c.href}>
+                  {c.value}
+                </a>
+              ) : (
+                <span class="contact__value">{c.value}</span>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </Container>
+  </Section>
+</BaseLayout>
+
+<style>
+  :global(.topic) + :global(.topic) {
+    padding-top: 0;
+  }
+
+  .topic__title {
+    margin-bottom: var(--space-lg);
+    font-size: var(--fs-display-md);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .faq {
+    border-top: 1px solid var(--c-hairline);
+  }
+
+  .faq:last-child {
+    border-bottom: 1px solid var(--c-hairline);
+  }
+
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    padding-block: var(--space-lg);
+    font-size: var(--fs-tagline);
+    font-weight: 600;
+    letter-spacing: var(--tracking-tight);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq :global(.faq__icon) {
+    color: var(--c-action);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .faq[open] :global(.faq__icon) {
+    transform: rotate(45deg);
+  }
+
+  .faq p {
+    max-width: 40rem;
+    padding-bottom: var(--space-lg);
+    color: var(--c-ink-56);
+  }
+
+  :global(.contact-heading) {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .contacts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-xl);
+  }
+
+  .contact {
+    display: grid;
+    gap: var(--space-xs);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--c-hairline-dark);
+    color: var(--brand-gold);
+  }
+
+  .contact__label {
+    margin-top: var(--space-sm);
+    color: var(--c-on-dark-muted);
+  }
+
+  .contact__value {
+    color: var(--c-on-dark);
+    font-size: var(--fs-tagline);
+    font-weight: 600;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  a.contact__value:hover {
+    color: var(--brand-gold);
+  }
+
+  @media (max-width: 833px) {
+    .contacts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

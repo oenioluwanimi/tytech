@@ -1,0 +1,140 @@
+---
+/** Store card: photo, badge, name, one-line summary, price. The whole card is one link. */
+import type { Product } from '@/lib/catalog';
+import { productHref } from '@/lib/catalog';
+import Picture from '@/components/ui/Picture.astro';
+import Price from '@/components/ui/Price.astro';
+
+interface Props {
+  product: Product;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { product, headingLevel: Heading = 'h3' } = Astro.props;
+const { data } = product;
+---
+
+<article class="card">
+  <a class="card__link" href={productHref(product.id)}>
+    <div class="card__media">
+      <Picture
+        src={data.image.src}
+        alt={data.image.alt}
+        ratio={1}
+        radius="md"
+        sizes="(min-width: 1068px) 22vw, (min-width: 640px) 45vw, 92vw"
+        widths={[360, 540, 720, 960]}
+      />
+      {data.badge && <span class="card__badge">{data.badge}</span>}
+    </div>
+
+    <div class="card__body">
+      <p class="card__kind">{data.kind}</p>
+      <Heading class="card__name">{data.name}</Heading>
+      <p class="card__summary">{data.summary}</p>
+    </div>
+
+    <div class="card__foot">
+      <Price amount={data.price} compareAt={data.compareAtPrice} />
+      <ul class="card__colors" role="list" aria-label={`${data.colors.length} colours`}>
+        {data.colors.map((c) => <li style={{ background: c.hex }} title={c.name} />)}
+      </ul>
+    </div>
+  </a>
+</article>
+
+<style>
+  .card {
+    height: 100%;
+  }
+
+  .card__link {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: var(--space-md);
+    height: 100%;
+    padding: var(--space-md) var(--space-md) var(--space-lg);
+    border: 1px solid var(--c-hairline-soft);
+    border-radius: var(--radius-lg);
+    background: var(--c-canvas);
+    transition:
+      transform var(--dur-slow) var(--ease-out),
+      border-color var(--dur-base) ease;
+  }
+
+  .card__link:hover {
+    transform: translateY(-4px);
+    border-color: var(--c-hairline);
+  }
+
+  .card__media {
+    position: relative;
+  }
+
+  .card__media :global(img) {
+    transition: transform 1.2s var(--ease-out);
+  }
+
+  .card__link:hover .card__media :global(img) {
+    transform: scale(1.04);
+  }
+
+  .card__badge {
+    position: absolute;
+    top: var(--space-sm);
+    left: var(--space-sm);
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--radius-pill);
+    background: rgb(255 255 255 / 0.86);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--brand-violet);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .card__body {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+    padding-inline: var(--space-2xs);
+  }
+
+  .card__kind {
+    color: var(--c-ink-56);
+    font-size: var(--fs-fine);
+  }
+
+  .card__name {
+    font-size: var(--fs-tagline);
+    line-height: 1.2;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .card__summary {
+    color: var(--c-ink-56);
+    font-size: var(--fs-caption);
+    line-height: 1.43;
+  }
+
+  .card__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: var(--space-2xs);
+    font-weight: 600;
+  }
+
+  .card__colors {
+    display: flex;
+    gap: 0.3rem;
+  }
+
+  .card__colors li {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: var(--radius-pill);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14);
+  }
+</style>

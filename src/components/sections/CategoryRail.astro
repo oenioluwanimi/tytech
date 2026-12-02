@@ -1,0 +1,105 @@
+---
+import type { Category } from '@/lib/catalog';
+import { categoryHref } from '@/lib/catalog';
+import Carousel from '@/components/ui/Carousel.astro';
+import Picture from '@/components/ui/Picture.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  categories: Category[];
+}
+
+const { categories } = Astro.props;
+---
+
+<Carousel label="Shop by category" slide="min(78vw, 21rem)">
+  {
+    categories.map((category, i) => (
+      <li class="cat" data-reveal data-delay={String(i * 0.06)}>
+        <a href={categoryHref(category.id)} class="cat__link">
+          <Picture
+            src={category.data.image.src}
+            alt={category.data.image.alt}
+            ratio={3 / 4}
+            radius="none"
+            sizes="(min-width: 640px) 336px, 78vw"
+            widths={[420, 672, 840]}
+            class="cat__media"
+          />
+          <span class="cat__scrim" aria-hidden="true" />
+          <span class="cat__copy">
+            <span class="label cat__name">{category.data.name}</span>
+            <span class="cat__headline">{category.data.headline}</span>
+          </span>
+          <span class="cat__go" aria-hidden="true">
+            <Icon name="arrow-up-right" size={18} />
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</Carousel>
+
+<style>
+  .cat__link {
+    position: relative;
+    display: block;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    color: #fff;
+    isolation: isolate;
+  }
+
+  .cat__link :global(.cat__media img) {
+    transition: transform 1.4s var(--ease-out);
+  }
+
+  .cat__link:hover :global(.cat__media img) {
+    transform: scale(1.05);
+  }
+
+  .cat__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(10 8 14 / 0.72) 0%, rgb(10 8 14 / 0.3) 32%, transparent 52%, transparent 70%, rgb(10 8 14 / 0.35) 100%);
+  }
+
+  .cat__copy {
+    position: absolute;
+    inset: var(--space-lg) var(--space-lg) auto;
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .cat__name {
+    opacity: 0.85;
+  }
+
+  .cat__headline {
+    font-size: var(--fs-display-md);
+    font-weight: 600;
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .cat__go {
+    position: absolute;
+    right: var(--space-lg);
+    bottom: var(--space-lg);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-pill);
+    background: rgb(255 255 255 / 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: background-color var(--dur-base) ease, color var(--dur-base) ease, transform var(--dur-slow) var(--ease-out);
+  }
+
+  .cat__link:hover .cat__go {
+    background: #fff;
+    color: var(--c-ink);
+    transform: rotate(45deg);
+  }
+</style>

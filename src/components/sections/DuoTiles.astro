@@ -1,0 +1,115 @@
+---
+/** Two products side by side, each on its own surface (the classic two-up grid). */
+import type { Product } from '@/lib/catalog';
+import { productHref } from '@/lib/catalog';
+import Button from '@/components/ui/Button.astro';
+import Picture from '@/components/ui/Picture.astro';
+
+interface Props {
+  products: [Product, Product];
+}
+
+const { products } = Astro.props;
+const surfaces = ['parchment', 'dark'] as const;
+---
+
+<section class="duo" aria-label="More to love">
+  {
+    products.map((product, i) => {
+      const href = productHref(product.id);
+      const surface = surfaces[i % 2]!;
+      return (
+        <article class:list={['duo__tile', `duo__tile--${surface}`]} data-surface={surface === 'dark' ? 'dark' : 'light'}>
+          <div class="duo__copy">
+            <p class="label duo__kind" data-reveal>{product.data.kind}</p>
+            <h2 class="duo__name" data-split>{product.data.name}</h2>
+            <p class="duo__tagline" data-reveal data-delay="0.08">{product.data.tagline}</p>
+            <div class="duo__actions" data-reveal data-delay="0.14">
+              <Button href={href}>Learn more</Button>
+              <Button href={`${href}#buy`} variant="link">Buy</Button>
+            </div>
+          </div>
+          <Picture
+            src={product.data.image.src}
+            alt={product.data.image.alt}
+            ratio={4 / 3}
+            radius="lg"
+            sizes="(min-width: 834px) 46vw, 92vw"
+            zoom
+            class="duo__media"
+          />
+        </article>
+      );
+    })
+  }
+</section>
+
+<style>
+  .duo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: var(--c-canvas);
+  }
+
+  .duo__tile {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: var(--space-2xl);
+    padding: clamp(2.5rem, 2rem + 3vw, 4.5rem) clamp(1.25rem, 1rem + 2vw, 3rem) clamp(1.25rem, 1rem + 2vw, 3rem);
+    border-radius: var(--radius-xl);
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .duo__tile--parchment {
+    background: var(--c-parchment);
+    color: var(--c-ink);
+    --_muted: var(--c-ink-56);
+  }
+
+  .duo__tile--dark {
+    background: var(--c-tile-1);
+    color: var(--c-on-dark);
+    --_muted: var(--c-on-dark-muted);
+  }
+
+  .duo__copy {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-xs);
+  }
+
+  .duo__kind {
+    color: var(--_muted);
+  }
+
+  .duo__name {
+    font-size: var(--fs-display-lg);
+    line-height: var(--lh-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .duo__tagline {
+    font-size: var(--fs-tagline);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .duo__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    margin-top: var(--space-md);
+  }
+
+  .duo :global(.duo__media) {
+    align-self: end;
+  }
+
+  @media (max-width: 833px) {
+    .duo {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

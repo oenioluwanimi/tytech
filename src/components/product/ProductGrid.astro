@@ -1,0 +1,56 @@
+---
+import type { Product } from '@/lib/catalog';
+import ProductCard from './ProductCard.astro';
+
+interface Props {
+  products: Product[];
+  columns?: 3 | 4;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { products, columns = 4, headingLevel } = Astro.props;
+---
+
+<ul class:list={['grid', `grid--${columns}`]} role="list" data-reveal-group>
+  {
+    products.map((product) => (
+      <li>
+        <ProductCard product={product} headingLevel={headingLevel} />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--_cols), minmax(0, 1fr));
+    gap: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
+  }
+
+  .grid--4 {
+    --_cols: 4;
+  }
+
+  .grid--3 {
+    --_cols: 3;
+  }
+
+  @media (max-width: 1068px) {
+    .grid--4 {
+      --_cols: 3;
+    }
+  }
+
+  @media (max-width: 833px) {
+    .grid {
+      --_cols: 2;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .grid {
+      --_cols: 1;
+    }
+  }
+</style>

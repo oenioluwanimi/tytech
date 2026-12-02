@@ -1,0 +1,99 @@
+---
+/**
+ * Full-bleed product tile: eyebrow → name → tagline → price → CTAs → photo.
+ * Used for every hero product on the home page. Surface controls light/dark.
+ */
+import type { Product } from '@/lib/catalog';
+import { productHref } from '@/lib/catalog';
+import { formatPrice } from '@/lib/format';
+import Section from '@/components/ui/Section.astro';
+import Container from '@/components/ui/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import Picture from '@/components/ui/Picture.astro';
+
+interface Props {
+  product: Product;
+  surface?: 'canvas' | 'parchment' | 'dark' | 'dark-2' | 'dark-3';
+  /** Override the photo, e.g. a moodier gallery shot on a dark tile. */
+  imageIndex?: number;
+  priority?: boolean;
+}
+
+const { product, surface = 'canvas', imageIndex, priority = false } = Astro.props;
+const { data } = product;
+const image = imageIndex === undefined ? data.image : (data.gallery[imageIndex] ?? data.image);
+const href = productHref(product.id);
+---
+
+<Section surface={surface} class="tile">
+  <Container>
+    <header class="tile__copy">
+      {data.badge && <p class="label tile__eyebrow" data-reveal>{data.badge}</p>}
+      <h2 class="tile__name" data-split>{data.name}</h2>
+      <p class="tile__tagline" data-reveal data-delay="0.08">{data.tagline}</p>
+      <p class="tile__price" data-reveal data-delay="0.12">From {formatPrice(data.price)}</p>
+      <div class="tile__actions" data-reveal data-delay="0.16">
+        <Button href={href}>Learn more</Button>
+        <Button href={`${href}#buy`} variant="secondary">Buy</Button>
+      </div>
+    </header>
+
+    <Picture
+      src={image.src}
+      alt={image.alt}
+      ratio={16 / 9}
+      radius="xl"
+      sizes="(min-width: 1440px) 1344px, 94vw"
+      priority={priority}
+      zoom
+      class="tile__media"
+    />
+  </Container>
+</Section>
+
+<style>
+  .tile__copy {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-sm);
+    text-align: center;
+    margin-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+  }
+
+  .tile__eyebrow {
+    color: var(--brand-coral);
+  }
+
+  :global([data-surface='dark']) .tile__eyebrow {
+    color: var(--brand-amber);
+  }
+
+  .tile__name {
+    font-size: var(--fs-display-xl);
+    line-height: var(--lh-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .tile__tagline {
+    font-size: var(--fs-lead);
+    line-height: 1.2;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .tile__price {
+    color: var(--_muted);
+  }
+
+  .tile__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-top: var(--space-sm);
+  }
+
+  .tile :global(.tile__media) {
+    max-width: 84rem;
+    margin-inline: auto;
+  }
+</style>

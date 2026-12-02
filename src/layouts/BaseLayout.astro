@@ -1,0 +1,79 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource/jetbrains-mono/400.css';
+import '@/styles/global.css';
+
+import { site } from '@/config/site';
+import Seo, { type SeoProps } from '@/components/seo/Seo.astro';
+import GlobalNav from '@/components/layout/GlobalNav.astro';
+import Footer from '@/components/layout/Footer.astro';
+import BagDrawer from '@/components/islands/BagDrawer';
+
+type Props = SeoProps;
+
+const seo = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content={site.themeColor} />
+    <meta name="color-scheme" content="light" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/brand/tytech-logo.jpg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+
+    <Seo {...seo} />
+
+    <!-- Hide reveal targets only when motion will run; a safety timer guarantees content shows. -->
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('has-motion');
+        setTimeout(() => document.documentElement.classList.remove('has-motion'), 4000);
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <GlobalNav />
+    <slot name="subnav" />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <BagDrawer
+      client:idle
+      checkoutUrl={site.commerce.checkoutUrl}
+      freeShippingThreshold={site.commerce.freeShippingThreshold}
+    />
+
+    <script>
+      import { initMotion } from '@/scripts/motion';
+      initMotion();
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: fixed;
+    top: var(--space-xs);
+    left: var(--space-xs);
+    z-index: var(--z-skip);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-pill);
+    background: var(--c-ink);
+    color: var(--c-on-dark);
+    font-size: var(--fs-caption);
+    transform: translateY(-200%);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .skip-link:focus-visible {
+    transform: none;
+  }
+</style>

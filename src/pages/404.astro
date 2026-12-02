@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import Container from '@/components/ui/Container.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Button from '@/components/ui/Button.astro';
+---
+
+<BaseLayout title="Page not found" description="The page you were looking for has moved or no longer exists." noindex>
+  <Section surface="parchment" class="not-found">
+    <Container>
+      <SectionHeader
+        as="h1"
+        size="xl"
+        eyebrow="Error 404"
+        title="This page wandered off."
+        lead="It may have moved, or the link may be out of date. Let's get you back to something good."
+      >
+        <Button href="/">Go home</Button>
+        <Button href="/shop" variant="secondary">Shop the store</Button>
+      </SectionHeader>
+    </Container>
+  </Section>
+</BaseLayout>
+
+<style>
+  :global(.not-found) {
+    display: grid;
+    align-items: center;
+    min-height: 70svh;
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+/** Opening band for listing and content pages: breadcrumbs plus an h1 stack. */
+import type { Crumb } from '@/lib/schema';
+import Section from '@/components/ui/Section.astro';
+import Container from '@/components/ui/Container.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  crumbs?: Crumb[];
+  surface?: 'canvas' | 'parchment';
+}
+
+const { eyebrow, title, lead, crumbs, surface = 'canvas' } = Astro.props;
+---
+
+<Section surface={surface} spacing="compact" class="intro">
+  <Container>
+    {crumbs && <div class="intro__crumbs"><Breadcrumbs crumbs={crumbs} /></div>}
+    <SectionHeader as="h1" size="xl" align="start" eyebrow={eyebrow} title={title} lead={lead}>
+      <slot />
+    </SectionHeader>
+  </Container>
+</Section>
+
+<style>
+  .intro__crumbs {
+    margin-bottom: var(--space-xl);
+  }
+</style>

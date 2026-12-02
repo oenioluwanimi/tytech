@@ -1,0 +1,80 @@
+---
+/**
+ * Full-bleed band. The surface colour change *is* the divider, so sections never
+ * carry borders or radii. `surface` also sets the data attribute that
+ * descendants (buttons, links) use to pick the right accent.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Surface = 'canvas' | 'parchment' | 'dark' | 'dark-2' | 'dark-3' | 'void';
+type Spacing = 'default' | 'compact' | 'flush';
+
+interface Props extends HTMLAttributes<'section'> {
+  surface?: Surface;
+  spacing?: Spacing;
+}
+
+const { surface = 'canvas', spacing = 'default', class: className, ...rest } = Astro.props;
+const isDark = surface.startsWith('dark') || surface === 'void';
+---
+
+<section
+  class:list={['section', `section--${surface}`, `section--${spacing}`, className]}
+  data-surface={isDark ? 'dark' : 'light'}
+  {...rest}
+>
+  <slot />
+</section>
+
+<style>
+  .section {
+    position: relative;
+    background: var(--_bg);
+    color: var(--_fg);
+    padding-block: var(--_pad);
+
+    --_fg: var(--c-ink);
+    --_muted: var(--c-ink-56);
+    --_pad: var(--space-section);
+  }
+
+  .section--compact {
+    --_pad: clamp(3rem, 2rem + 4vw, 5rem);
+  }
+
+  .section--flush {
+    --_pad: 0;
+  }
+
+  .section--canvas {
+    --_bg: var(--c-canvas);
+  }
+
+  .section--parchment {
+    --_bg: var(--c-parchment);
+  }
+
+  .section--dark,
+  .section--dark-2,
+  .section--dark-3,
+  .section--void {
+    --_fg: var(--c-on-dark);
+    --_muted: var(--c-on-dark-muted);
+  }
+
+  .section--dark {
+    --_bg: var(--c-tile-1);
+  }
+
+  .section--dark-2 {
+    --_bg: var(--c-tile-2);
+  }
+
+  .section--dark-3 {
+    --_bg: var(--c-tile-3);
+  }
+
+  .section--void {
+    --_bg: var(--c-void);
+  }
+</style>

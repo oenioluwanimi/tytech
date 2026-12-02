@@ -1,0 +1,261 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SubNav from '@/components/layout/SubNav.astro';
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
+import Section from '@/components/ui/Section.astro';
+import Container from '@/components/ui/Container.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Button from '@/components/ui/Button.astro';
+import Picture from '@/components/ui/Picture.astro';
+import Price from '@/components/ui/Price.astro';
+import StatList from '@/components/ui/StatList.astro';
+import Highlights from '@/components/product/Highlights.astro';
+import SpecSheet from '@/components/product/SpecSheet.astro';
+import ProductGrid from '@/components/product/ProductGrid.astro';
+import PromiseList from '@/components/sections/PromiseList.astro';
+import ProductConfigurator from '@/components/islands/ProductConfigurator';
+import { categoryHref, getRelatedProducts, productHref, type Product } from '@/lib/catalog';
+import { imageUrl } from '@/lib/images';
+import { breadcrumbSchema, productSchema } from '@/lib/schema';
+
+export const getStaticPaths = (async () => {
+  const products = await getCollection('products');
+  return products.map((product) => ({ params: { slug: product.id }, props: { product } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const { data } = product;
+const category = await getEntry(data.category);
+const related = await getRelatedProducts(product);
+const href = productHref(product.id);
+const origin = Astro.site ?? Astro.url;
+
+const crumbs = [
+  { name: 'Shop', href: '/shop' },
+  { name: category.data.name, href: categoryHref(category.id) },
+  { name: data.name, href },
+];
+
+const sections = [
+  { label: 'Overview', href: '#overview' },
+  ...(data.highlights.length ? [{ label: 'Highlights', href: '#highlights' }] : []),
+  { label: 'Tech specs', href: '#specs' },
+];
+---
+
+<BaseLayout
+  title={`${data.name}: ${data.kind}`}
+  description={`${data.summary} ${data.tagline}`}
+  image={imageUrl(data.image.src, { width: 1200, ratio: 1200 / 630 })}
+  imageAlt={data.image.alt}
+  type="product"
+  schema={[productSchema(product, origin), breadcrumbSchema(crumbs, origin)]}
+>
+  <SubNav slot="subnav" title={data.name} links={sections} cta={{ label: 'Buy', href: '#buy' }} />
+
+  <Section surface="canvas" class="pdp-hero" id="overview">
+    <Container>
+      <div class="pdp-hero__crumbs" data-reveal><Breadcrumbs crumbs={crumbs} /></div>
+      <header class="pdp-hero__copy">
+        <p class="label pdp-hero__kind" data-reveal>{data.badge ? `${data.badge} · ${data.kind}` : data.kind}</p>
+        <h1 class="pdp-hero__name" data-split>{data.name}</h1>
+        <p class="pdp-hero__tagline" data-reveal data-delay="0.08">{data.tagline}</p>
+        <div class="pdp-hero__price" data-reveal data-delay="0.12">
+          <Price amount={data.price} compareAt={data.compareAtPrice} prefix="From" />
+        </div>
+        <div class="pdp-hero__actions" data-reveal data-delay="0.16">
+          <Button href="#buy">Buy</Button>
+          {data.highlights.length > 0 && <Button href="#highlights" variant="link">Get the highlights</Button>}
+        </div>
+      </header>
+      <Picture
+        src={data.image.src}
+        alt={data.image.alt}
+        ratio={16 / 9}
+        radius="xl"
+        sizes="(min-width: 1440px) 1344px, 94vw"
+        priority
+        zoom
+      />
+    </Container>
+  </Section>
+
+  {
+    data.stats.length > 0 && (
+      <Section surface="dark" spacing="compact">
+        <Container>
+          <p class="pdp-intro" data-reveal>{data.description}</p>
+          <StatList items={data.stats} />
+        </Container>
+      </Section>
+    )
+  }
+
+  {
+    data.highlights.length > 0 && (
+      <Section surface="parchment" id="highlights">
+        <Container>
+          <SectionHeader title="Get the highlights." align="start" class="pdp-heading" />
+        </Container>
+        <Highlights name={data.name} highlights={data.highlights} gallery={data.gallery} />
+      </Section>
+    )
+  }
+
+  <Section surface="canvas" id="buy">
+    <Container>
+      <div class="buy">
+        <div class="buy__media">
+          <Picture
+            src={data.image.src}
+            alt={data.image.alt}
+            ratio={1}
+            radius="xl"
+            sizes="(min-width: 1068px) 50vw, 94vw"
+            widths={[540, 840, 1080]}
+          />
+        </div>
+        <div class="buy__panel">
+          <p class="label buy__kind">{category.data.name}</p>
+          <h2 class="buy__title">Buy {data.name}</h2>
+          <p class="buy__summary">{data.summary}</p>
+          <ProductConfigurator
+            client:visible
+            productId={product.id}
+            name={data.name}
+            price={data.price}
+            image={data.image.src}
+            href={href}
+            inStock={data.inStock}
+            colors={data.colors}
+          />
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <Section surface="parchment" spacing="compact" id="specs">
+    <Container>
+      <SectionHeader title="Tech specs" size="md" align="start" class="pdp-heading" />
+      <SpecSheet specs={data.specs} />
+    </Container>
+  </Section>
+
+  <Section surface="canvas">
+    <Container>
+      <SectionHeader title="You might also like." size="md" align="start" class="pdp-heading">
+        <Button href={categoryHref(category.id)} variant="link">More {category.data.name.toLowerCase()}</Button>
+      </SectionHeader>
+      <ProductGrid products={related} />
+    </Container>
+  </Section>
+
+  <Section surface="parchment">
+    <Container>
+      <SectionHeader title="Why buy from TY Tech." size="md" align="start" class="pdp-heading" />
+      <PromiseList />
+    </Container>
+  </Section>
+</BaseLayout>
+
+<style>
+  .pdp-hero__crumbs {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .pdp-hero__copy {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-sm);
+    margin-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+    text-align: center;
+  }
+
+  .pdp-hero__kind {
+    color: var(--brand-coral);
+  }
+
+  .pdp-hero__name {
+    font-size: var(--fs-hero);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: var(--tracking-hero);
+  }
+
+  .pdp-hero__tagline {
+    font-size: var(--fs-lead);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .pdp-hero__price {
+    color: var(--c-ink-56);
+  }
+
+  .pdp-hero__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    margin-top: var(--space-sm);
+  }
+
+  .pdp-intro {
+    max-width: 48rem;
+    margin-bottom: var(--space-2xl);
+    font-size: var(--fs-lead);
+    line-height: 1.35;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  :global(.pdp-heading) {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .buy {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 1rem + 4vw, 6rem);
+    align-items: start;
+  }
+
+  .buy__media {
+    position: sticky;
+    top: calc(var(--nav-height) + var(--subnav-height) + var(--space-xl));
+  }
+
+  .buy__panel {
+    display: grid;
+    gap: var(--space-md);
+    padding-top: var(--space-lg);
+  }
+
+  .buy__kind {
+    color: var(--c-ink-56);
+  }
+
+  .buy__title {
+    font-size: var(--fs-display-lg);
+    line-height: var(--lh-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .buy__summary {
+    margin-bottom: var(--space-lg);
+    color: var(--c-ink-56);
+  }
+
+  @media (max-width: 1068px) {
+    .buy {
+      grid-template-columns: 1fr;
+    }
+
+    .buy__media {
+      position: static;
+    }
+  }
+</style>
