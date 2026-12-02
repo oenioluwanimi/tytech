@@ -8,9 +8,11 @@ export const site = {
   tagline: 'Modern gadgets. Precision instruments.',
   description:
     'TY Tech curates modern gadgets and precision instruments: laptops, audio, wearables, cameras and creative tools, chosen for design, durability and everyday delight.',
-  locale: 'en_US',
+  locale: 'en_NG',
   lang: 'en',
-  currency: 'USD',
+  currency: 'NGN',
+  /** Intl locale for number and currency formatting (₦1,699,000). */
+  numberLocale: 'en-NG',
   themeColor: '#17141d',
   ogImage: '/og/default.png',
   logo: '/brand/tytech-logo.jpg',
@@ -25,7 +27,7 @@ export const site = {
     youtube: 'https://youtube.com/@tytech',
   },
   commerce: {
-    freeShippingThreshold: 99,
+    freeShippingThreshold: 150000,
     returnDays: 30,
     warrantyYears: 2,
     /** Swap for your checkout provider (Shopify, Paystack, Stripe Checkout…). */
