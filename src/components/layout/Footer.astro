@@ -4,6 +4,7 @@ import { site } from '@/config/site';
 import Container from '@/components/ui/Container.astro';
 import Logo from '@/components/ui/Logo.astro';
 import NewsletterForm from '@/components/sections/NewsletterForm.astro';
+import { mailHref, telHref } from '@/lib/enquiry';
 
 const year = new Date().getFullYear();
 ---
@@ -44,9 +45,9 @@ const year = new Date().getFullYear();
     <div class="footer__legal">
       <p>Copyright © {year} {site.legalName} All rights reserved.</p>
       <p>
-        <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+        <a href={telHref}>{site.contact.phone}</a>
         <span aria-hidden="true"> · </span>
-        {site.contact.hours}
+        <a href={mailHref}>{site.contact.email}</a>
       </p>
       <p class="footer__trademarks">
         Apple, iPhone, iPad, MacBook, AirPods and Apple Watch are trademarks of Apple Inc. Samsung and Galaxy are

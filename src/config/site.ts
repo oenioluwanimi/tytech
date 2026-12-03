@@ -16,17 +16,17 @@ export const site = {
   logo: '/brand/tytech-logo.jpg',
   brands: ['Apple', 'Samsung', 'Google'],
   contact: {
-    email: 'hello@tytech.store',
-    phone: '+1 (555) 010-2040',
-    /** WhatsApp number in international format, digits only (e.g. 2348012345678). Enquiries go here when set, otherwise by email. */
-    whatsapp: '',
-    hours: 'Mon–Sat, 9:00–18:00',
+    email: 'Tjcole.tj@gmail.com',
+    /** Display format. The tel: link is derived from it, so keep the leading +. */
+    phone: '+234 703 860 7482',
+    /** International format, digits only. Every enquiry and quote opens a WhatsApp chat with this number. */
+    whatsapp: '2347038607482',
   },
   social: {
-    instagram: 'https://instagram.com/tytech',
-    x: 'https://x.com/tytech',
-    youtube: 'https://youtube.com/@tytech',
+    instagram: 'https://www.instagram.com/ty_tech_?fqnt=dDN1aDl6MDFndDJj&utm_source=qr',
   },
+  /** Shown wherever the Instagram link is labelled. */
+  instagramHandle: '@ty_tech_',
   commerce: {
     delivery: { title: 'Delivery', body: 'Tracked to your doorstep.' },
     returnDays: 30,

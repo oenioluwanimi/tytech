@@ -9,6 +9,7 @@ import PromiseList from '@/components/sections/PromiseList.astro';
 import { site } from '@/config/site';
 import type { IconName } from '@/lib/icons';
 import { policy } from '@/lib/policy';
+import { mailHref, telHref, whatsappHref } from '@/lib/enquiry';
 import { breadcrumbSchema, faqSchema } from '@/lib/schema';
 
 const topics = [
@@ -38,7 +39,7 @@ const topics = [
       },
       {
         question: 'How do I start a return?',
-        answer: `Email ${site.contact.email} with your order number and we’ll send a prepaid return label.`,
+        answer: `Message us on WhatsApp at ${site.contact.phone} or email ${site.contact.email} with your order number, and we’ll arrange the collection.`,
       },
     ],
   },
@@ -54,10 +55,11 @@ const topics = [
   },
 ];
 
-const contacts: { icon: IconName; label: string; value: string; href?: string }[] = [
-  { icon: 'mail', label: 'Email', value: site.contact.email, href: `mailto:${site.contact.email}` },
-  { icon: 'phone', label: 'Phone', value: site.contact.phone, href: `tel:${site.contact.phone.replace(/[^\d+]/g, '')}` },
-  { icon: 'clock', label: 'Hours', value: site.contact.hours },
+const contacts: { icon: IconName; label: string; value: string; href: string; external?: boolean }[] = [
+  { icon: 'chat', label: 'WhatsApp', value: site.contact.phone, href: whatsappHref, external: true },
+  { icon: 'phone', label: 'Call us', value: site.contact.phone, href: telHref },
+  { icon: 'mail', label: 'Email', value: site.contact.email, href: mailHref },
+  { icon: 'instagram', label: 'Instagram', value: site.instagramHandle, href: site.social.instagram, external: true },
 ];
 
 const origin = Astro.site ?? Astro.url;
@@ -106,13 +108,14 @@ const origin = Astro.site ?? Astro.url;
             <li class="contact">
               <Icon name={c.icon} size={22} />
               <span class="label contact__label">{c.label}</span>
-              {c.href ? (
-                <a class="contact__value" href={c.href}>
-                  {c.value}
-                </a>
-              ) : (
-                <span class="contact__value">{c.value}</span>
-              )}
+              <a
+                class="contact__value"
+                href={c.href}
+                target={c.external ? '_blank' : undefined}
+                rel={c.external ? 'noopener noreferrer' : undefined}
+              >
+                {c.value}
+              </a>
             </li>
           ))
         }
@@ -178,7 +181,7 @@ const origin = Astro.site ?? Astro.url;
 
   .contacts {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-xl);
   }
 
@@ -200,13 +203,20 @@ const origin = Astro.site ?? Astro.url;
     font-size: var(--fs-tagline);
     font-weight: 600;
     letter-spacing: var(--tracking-tight);
+    overflow-wrap: anywhere;
   }
 
   a.contact__value:hover {
     color: var(--brand-gold);
   }
 
-  @media (max-width: 833px) {
+  @media (max-width: 1068px) {
+    .contacts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 480px) {
     .contacts {
       grid-template-columns: 1fr;
     }

@@ -117,6 +117,17 @@ const sections = [
             sizes="(min-width: 1068px) 50vw, 94vw"
             widths={[540, 840, 1080]}
           />
+          {
+            data.image.credit && (
+              <p class="buy__credit">
+                Photo:{' '}
+                <a href={data.image.credit.href} target="_blank" rel="noopener noreferrer">
+                  {data.image.credit.author}
+                </a>
+                , {data.image.credit.license}
+              </p>
+            )
+          }
         </div>
         <div class="buy__panel">
           <p class="label buy__kind">{category.data.name}</p>
@@ -218,6 +229,17 @@ const sections = [
   .buy__media {
     position: sticky;
     top: calc(var(--nav-height) + var(--subnav-height) + var(--space-xl));
+  }
+
+  .buy__credit {
+    margin-top: var(--space-sm);
+    color: var(--c-ink-48);
+    font-size: var(--fs-fine);
+  }
+
+  .buy__credit a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
   }
 
   .buy__panel {

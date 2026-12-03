@@ -1,4 +1,5 @@
 import { site } from './site';
+import { whatsappHref } from '@/lib/enquiry';
 
 export interface NavLink {
   label: string;
@@ -50,7 +51,7 @@ export const footerNav: NavGroup[] = [
       { label: 'About us', href: '/about' },
       { label: 'Contact', href: '/support#contact' },
       { label: 'Instagram', href: site.social.instagram, external: true },
-      { label: 'YouTube', href: site.social.youtube, external: true },
+      { label: 'WhatsApp', href: whatsappHref, external: true },
     ],
   },
 ];

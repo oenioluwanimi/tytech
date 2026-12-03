@@ -5,7 +5,10 @@
     "headline": "The latest, in your hand.",
     "description": "The newest iPhone, Samsung Galaxy and Google Pixel smartphones, from foldables to pro cameras.",
     "order": 1,
-    "image": { "src": "1510557880182-3d4d3cba35a5", "alt": "A hand holding a smartphone with its home screen lit" }
+    "image": {
+      "src": "/images/categories/phones",
+      "alt": "iPhone 18 Pro Max, Galaxy S26 Ultra and Pixel 11 Pro side by side"
+    }
   },
   {
     "id": "laptops",
@@ -13,7 +16,10 @@
     "headline": "Work that flows.",
     "description": "MacBook Air, MacBook Pro and MacBook Neo for long days, big projects and late ideas.",
     "order": 2,
-    "image": { "src": "1593642632559-0c6d3fc62b89", "alt": "A minimal desk with a MacBook and display in soft daylight" }
+    "image": {
+      "src": "/images/categories/laptops",
+      "alt": "MacBook Air in Sky Blue, open and seen from the front"
+    }
   },
   {
     "id": "tablets",
@@ -21,7 +27,10 @@
     "headline": "Your canvas, unplugged.",
     "description": "iPad and Galaxy Tab for sketching, notes, study and everything you'd rather do on a bigger screen.",
     "order": 3,
-    "image": { "src": "1585790050230-5dd28404ccb9", "alt": "Two iPad Pro tablets with colourful wallpapers side by side" }
+    "image": {
+      "src": "/images/categories/tablets",
+      "alt": "iPad Pro and Galaxy Tab S12 Ultra side by side"
+    }
   },
   {
     "id": "audio",
@@ -29,7 +38,10 @@
     "headline": "Hear every layer.",
     "description": "AirPods, AirPods Pro, AirPods Max and Galaxy Buds with rich sound and noise cancellation.",
     "order": 4,
-    "image": { "src": "1613040809024-b4ef7ba99bc3", "alt": "Pink AirPods Max over-ear headphones against a soft pink backdrop" }
+    "image": {
+      "src": "/images/categories/audio",
+      "alt": "AirPods Max 2 beside Galaxy Buds4 Pro in their case"
+    }
   },
   {
     "id": "wearables",
@@ -37,7 +49,10 @@
     "headline": "Quietly brilliant.",
     "description": "Apple Watch and Galaxy Watch to keep you connected, active and on time.",
     "order": 5,
-    "image": { "src": "1508685096489-7aacd43bd3b1", "alt": "An Apple Watch on a wrist showing the time" }
+    "image": {
+      "src": "/images/categories/wearables",
+      "alt": "Apple Watch Ultra 4 beside Galaxy Watch9"
+    }
   },
   {
     "id": "instruments",
@@ -45,6 +60,9 @@
     "headline": "Made for the stage and studio.",
     "description": "Keyboards, professional microphones and drum sets for performers, producers and worship teams.",
     "order": 6,
-    "image": { "src": "1598488035139-bdbb2231ce04", "alt": "A music studio with guitars on the wall and a lit mixing desk" }
+    "image": {
+      "src": "1598488035139-bdbb2231ce04",
+      "alt": "A music studio with guitars on the wall and a lit mixing desk"
+    }
   }
 ]

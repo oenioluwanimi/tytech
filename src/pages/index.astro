@@ -19,7 +19,7 @@ import { itemListSchema } from '@/lib/schema';
 
 const [iphone, galaxy, macbook, pixel, piano, categories] = await Promise.all([
   getProduct('iphone-18-pro'),
-  getProduct('galaxy-s26-ultra'),
+  getProduct('galaxy-tab-s12-ultra'),
   getProduct('macbook-air-m5'),
   getProduct('pixel-11-pro-xl'),
   getProduct('digital-piano-88'),
@@ -28,7 +28,7 @@ const [iphone, galaxy, macbook, pixel, piano, categories] = await Promise.all([
 
 // Hand-picked so the grid spans every brand and category, not just the newest phones.
 const newArrivals = await Promise.all(
-  ['airpods-pro-3', 'apple-watch-ultra-4', 'galaxy-z-flip8', 'studio-condenser-mic'].map(getProduct),
+  ['ipad-mini', 'apple-watch-ultra-4', 'galaxy-buds4-pro', 'airpods-pro-3'].map(getProduct),
 );
 const origin = Astro.site ?? Astro.url;
 ---

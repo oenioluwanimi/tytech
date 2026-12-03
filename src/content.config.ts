@@ -2,9 +2,17 @@ import { defineCollection, reference, z } from 'astro:content';
 import { file } from 'astro/loaders';
 
 const image = z.object({
-  /** Unsplash photo id, or an absolute/root-relative URL for local assets. */
+  /** Local image base path (see lib/images.ts), Unsplash photo id, or an absolute URL. */
   src: z.string(),
   alt: z.string(),
+  /** Required by Creative Commons licences that ask for attribution. */
+  credit: z
+    .object({
+      author: z.string(),
+      license: z.string(),
+      href: z.string().url(),
+    })
+    .optional(),
 });
 
 export const BRANDS = ['Apple', 'Samsung', 'Google'] as const;

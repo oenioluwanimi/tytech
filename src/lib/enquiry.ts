@@ -33,4 +33,8 @@ export function enquiryHref(lines: EnquiryLine[]): string {
   return `mailto:${site.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
 }
 
+export const whatsappHref = `https://wa.me/${site.contact.whatsapp}`;
+export const telHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
+export const mailHref = `mailto:${site.contact.email}`;
+
 export const enquiryChannel = site.contact.whatsapp ? 'WhatsApp' : 'email';
